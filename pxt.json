@@ -1,6 +1,6 @@
 {
     "name": "robot-dance",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "description": "Dance moves for micro:bit robots: tempo, six actions with three styles each, arms and lights",
     "dependencies": {
         "core": "*",

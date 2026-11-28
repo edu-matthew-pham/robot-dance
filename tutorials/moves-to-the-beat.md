@@ -127,5 +127,5 @@ You can time moves to a beat by hand, and you know why the Dance blocks help: ch
 Next you'll add arms and lights to give each move some style.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.3.1
+robot-dance=github:edu-matthew-pham/robot-dance#v0.3.2
 ```

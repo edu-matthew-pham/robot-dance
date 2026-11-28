@@ -390,7 +390,25 @@ namespace dance {
      */
     //% shim=TD_NOOP blockHidden=true
     export function showMove(move: string, counts: number) {
+        startBeatClock()
         control.simmessages.send("dance", Buffer.fromUTF8(JSON.stringify({ type: "move", move: move, counts: counts, bpm: bpm })), false)
+    }
+
+    let beatClock = false
+    /**
+     * Sends a tick to the simulator on every beat, timed by the micro:bit itself,
+     * so the beat display keeps step with the moves. Does nothing on a real micro:bit.
+     */
+    //% shim=TD_NOOP blockHidden=true
+    export function startBeatClock() {
+        if (beatClock) return
+        beatClock = true
+        control.inBackground(() => {
+            while (true) {
+                control.simmessages.send("dance", Buffer.fromUTF8("{\"type\":\"beat\"}"), false)
+                basic.pause(count())
+            }
+        })
     }
 
     function start() {
