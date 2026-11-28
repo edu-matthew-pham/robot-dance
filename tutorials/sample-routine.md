@@ -32,5 +32,5 @@ dance.pose(DancePose.Bow, 4)
 ```
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.1.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.1.1
 ```
