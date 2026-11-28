@@ -5,7 +5,7 @@
 // MakeCode project in built/tutorial-checks/, built twice:
 //   pinned:  with the package versions the tutorial names (what students get now)
 //   current: with this checkout of robot-dance (what the next release would give)
-// Then each project is built with `makecode build` (V2 only).
+// Then each project is built with `makecode build`.
 //
 // Usage: node tools/check-tutorials.mjs [tutorial-name ...]
 import fs from "node:fs"
@@ -78,7 +78,7 @@ for (const file of tutorials) {
             let ok = true
             let log = ""
             try {
-                execFileSync("makecode", ["build", "--hw", "mbcodal"], { cwd: dir, stdio: "pipe" })
+                execFileSync("makecode", ["build"], { cwd: dir, stdio: "pipe" })
             } catch (e) {
                 ok = false
                 log = (e.stdout?.toString() ?? "") + (e.stderr?.toString() ?? "")
