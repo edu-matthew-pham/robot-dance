@@ -39,14 +39,14 @@ radio.setGroup(1)
 
 ## Start the music
 
-Under the radio block, add ``||music:play melody||`` and pick a song. Set it to play **in background**, so the music keeps going while the code moves on.
+Under the radio block, add ``||music:play melody||`` and pick a song. Set it to **looping in background**, so the music keeps going while the code moves on, and repeats until you stop it.
 
 The cue goes first, then the music, so the robot and the song start together.
 
 ```blocks
 input.onButtonPressed(Button.A, function () {
     radio.sendString("start")
-    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.InBackground)
+    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.LoopingInBackground)
 })
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
@@ -63,7 +63,7 @@ Use a few moves you know: a glide, a spin and a pose. This runs on the robot's m
 ```blocks
 input.onButtonPressed(Button.A, function () {
     radio.sendString("start")
-    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.InBackground)
+    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.LoopingInBackground)
 })
 radio.onReceivedString(function (receivedString) {
     if (receivedString == "start") {
@@ -101,7 +101,7 @@ Now you can start the dance, and call a pose at the moment you choose. Later you
 ```blocks
 input.onButtonPressed(Button.A, function () {
     radio.sendString("start")
-    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.InBackground)
+    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.LoopingInBackground)
 })
 input.onButtonPressed(Button.B, function () {
     radio.sendString("pose")
@@ -126,6 +126,23 @@ radio.setGroup(1)
 Download the same program to **both** micro:bits: the one in your robot, and the conductor in your hand. Press A on the conductor.
 
 Pick your own **group number** (ask your teacher), so other teams' conductors don't start your robot. Both of your micro:bits need the same number.
+
+## Louder music (optional)
+
+The micro:bit's speaker is quiet. The music also comes out of **pin 0**, so you can plug something in with two crocodile clips:
+
+- **Headphones:** pin 0 to the tip of the plug, GND to the base of the plug. Good for practising without noise for everyone else.
+- **A louder speaker:** the same two clips to a **powered** speaker's input. Good for performing.
+
+To make only the headphones or speaker play, add ``||music:set built-in speaker off||`` to the conductor's start code.
+
+```blocks
+robot.kitronikMoveMotor.start()
+dance.setTempo(120)
+dance.setFullTurnTime(1300)
+radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
+```
 
 ## Well done
 
