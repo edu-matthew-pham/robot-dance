@@ -88,7 +88,9 @@ robot.motorStop()
 
 ## Test it on the real robot
 
-The stage is a good start, but the real robot is what counts. Download your code and test the full turn on the floor you'll dance on.
+The stage is a model of the robot, not an exact copy, so the two won't always match. Use the stage to plan and try ideas quickly, then download your code and tune your numbers on the real robot, on the floor you'll dance on.
+
+Once your numbers suit the real robot, the stage may look slightly off. That's fine: the real robot is the one that performs.
 
 You'll probably need a different time from the one on the stage. The floor makes a big difference: in one test, the same spin turned roughly 300° on a wooden floor but only about 190° on carpet. Your numbers will be different, which is why you test your own. Robots also slow down as batteries run low.
 
