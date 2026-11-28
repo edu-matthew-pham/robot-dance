@@ -43,7 +43,6 @@ A negative speed drives backwards.
 ```blocks
 robot.kitronikMoveMotor.start()
 robot.motorTank(50, 50, 1000)
-robot.motorStop()
 robot.motorTank(-50, -50, 1000)
 robot.motorStop()
 ```
@@ -108,12 +107,12 @@ Here's a check of your numbers: drive out, spin **half** your full-turn time, th
 
 If your time is right, the robot ends up back where it started, facing the other way.
 
+You only need one stop, at the end. Each tank block takes over from the one before, so the robot goes straight into the next move. Turns a bit messy? Add ``||robot:robot motor stop||`` and a short ``||basic:pause||`` (about 200 ms) before the spin, so the robot settles first.
+
 ```blocks
 robot.kitronikMoveMotor.start()
 robot.motorTank(50, 50, 1000)
-robot.motorStop()
-robot.motorTank(60, -60, 600)
-robot.motorStop()
+robot.motorTank(60, -60, 650)
 robot.motorTank(50, 50, 1000)
 robot.motorStop()
 ```
