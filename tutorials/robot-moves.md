@@ -2,9 +2,9 @@
 
 ## Robot moves @showdialog
 
-A dance is built from moves. In this tutorial you'll teach your robot its first two: a **glide** forward and a **spin** on the spot.
+Before a robot can dance, you need to know how it moves.
 
-Then you'll check how far your robot really turns, because no two robots (or floors) are quite the same.
+In this tutorial you'll drive your robot forward, spin it on the spot, and find out exactly how long it takes to turn around. That number is what makes a dance land in the right place.
 
 ## Start the robot
 
@@ -16,90 +16,94 @@ If your class uses a different robot, pick it from the dropdown.
 robot.kitronikMoveMotor.start()
 ```
 
-## Glide forward
+## Drive forward
 
-From ``||dance:Dance||``, drag a ``||dance:glide||`` block under the start block.
+From ``||robot:Robot||``, add ``||robot:robot motor tank||`` under the start block. Click its **＋** and set the time to **1000 ms** (1 second).
 
-Watch the stage: the robot travels forward, then stops.
+Then add ``||robot:robot motor stop||``.
 
-A move lasts a number of **counts**. A count is one beat of the music, so moves line up with a song. For now each count is half a second, so **4 counts** is 2 seconds.
+**Tank** sets each wheel's speed separately: left wheel, then right wheel. Both at **50%** drives straight forward.
 
-```blocks
-robot.kitronikMoveMotor.start()
-dance.glide(DanceGlide.Walk, 4)
-```
-
-## Change the glide
-
-Try different settings and watch what changes:
-
-- **walk**, **run** and **entrance** are three styles of the same move.
-- More counts means a longer glide, so the robot travels further.
-- Click the **＋** on the block to set a **speed**. A lower speed travels less in the same counts, which helps on a small stage.
-
-Distance is speed × time. Counts set the time, and speed does the rest.
+The time says how long to keep going before the next block. Without the stop block, the robot keeps driving!
 
 ```blocks
 robot.kitronikMoveMotor.start()
-dance.glide(DanceGlide.Walk, 4, 30)
+robot.motorTank(50, 50, 1000)
+robot.motorStop()
 ```
 
-## Spin
+## Speed and time
 
-Add a ``||dance:spin||`` block after the glide and set it to **full turn**.
+Try changing the speed and the time, and watch how far the robot goes.
 
-A full turn should bring the robot back to facing the same way it started. **pivot** is a half turn and **twirl** is two turns. **left** and **right** set the direction.
+How far it travels depends on both: **distance = speed × time**. Faster for the same time goes further, and so does the same speed for longer.
+
+A negative speed drives backwards.
 
 ```blocks
 robot.kitronikMoveMotor.start()
-dance.glide(DanceGlide.Walk, 4, 30)
-dance.spin(DanceSpin.FullTurn, DanceDirection.Left, 4)
+robot.motorTank(50, 50, 1000)
+robot.motorStop()
+robot.motorTank(-50, -50, 1000)
+robot.motorStop()
 ```
+
+## Spin on the spot
+
+To spin, turn the wheels in **opposite directions**: left wheel **60%**, right wheel **-60%**.
+
+The robot turns on the spot instead of driving. Swap them (**-60%** and **60%**) to spin the other way.
+
+```blocks
+robot.kitronikMoveMotor.start()
+robot.motorTank(60, -60, 1000)
+robot.motorStop()
+```
+
+## Find your full turn
+
+How long does your robot take to spin all the way round, back to facing the way it started?
+
+Keep the speed at **60%** and change only the time. Too little turn? Add time. Too far? Take some away.
+
+The robot can't feel how far it has turned. It just spins for the time you give it, so the time **is** the turn.
+
+```blocks
+robot.kitronikMoveMotor.start()
+robot.motorTank(60, -60, 1200)
+robot.motorStop()
+```
+
+## Test it on the real robot
+
+The stage is a good start, but the real robot is what counts. Download your code and test the full turn on the floor you'll dance on.
+
+You'll probably need a different time from the one on the stage. Real robots turn differently on carpet and desks, and slow down as batteries run low.
+
+Write down your **full-turn time at 60%** and where you tested it.
 
 ## There and back
 
-Here's a quick test of your moves: glide out, **pivot** (half turn), then glide back.
+Here's a check of your numbers: drive out, spin **half** your full-turn time, then drive back.
 
-If the turn is right, the robot ends up back where it started, facing the other way.
-
-```blocks
-robot.kitronikMoveMotor.start()
-dance.glide(DanceGlide.Walk, 4, 30)
-dance.spin(DanceSpin.Pivot, DanceDirection.Left, 2)
-dance.glide(DanceGlide.Walk, 4, 30)
-```
-
-## How far does it really turn?
-
-The robot can't feel how far it has turned. It spins for a set **time**, based on how long one full turn should take.
-
-The real amount changes with the robot, the floor (carpet or desk) and how fresh the batteries are. So download your code to the real robot and check the **there and back** test:
-
-- **Turned too little?** It needs more time.
-- **Turned too far?** It needs less time.
-
-## Calibrate the turn
-
-Open ``||dance:Dance||``, click **more**, and add ``||dance:one full turn takes 1200 ms||`` near the top of ``||basic:on start||``.
-
-Change the number and test again until the pivot brings the robot back to its starting spot. Bigger numbers turn further.
-
-Keep this block at the top of your dance code. When the floor or batteries change, you only need to fix one number.
+If your time is right, the robot ends up back where it started, facing the other way.
 
 ```blocks
 robot.kitronikMoveMotor.start()
-dance.setFullTurnTime(1200)
-dance.glide(DanceGlide.Walk, 4, 30)
-dance.spin(DanceSpin.Pivot, DanceDirection.Left, 2)
-dance.glide(DanceGlide.Walk, 4, 30)
+robot.motorTank(50, 50, 1000)
+robot.motorStop()
+robot.motorTank(60, -60, 600)
+robot.motorStop()
+robot.motorTank(50, 50, 1000)
+robot.motorStop()
 ```
 
 ## Well done
 
-Your robot can glide and spin, and its turns are tuned to your robot.
+Your robot can drive and spin, and you know its full-turn time.
 
-Note down your number for **one full turn**, and where you tested it (which floor). Next you'll put moves on the beat of a song.
+Keep that number. Next you'll time moves to the beat of a song, and later the Dance blocks will use your full-turn time so every spin turns the right amount.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.2.0
+microbit-robot=github:edu-matthew-pham/microbit-robot#v2.9.2
 ```

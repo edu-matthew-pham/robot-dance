@@ -205,11 +205,13 @@ namespace dance {
     }
 
     /**
-     * Spins on the spot: pivot (half turn), full turn or twirl (two turns)
-     * @param counts how many counts, eg: 2
+     * Spins on the spot: pivot (half turn), full turn or twirl (two turns).
+     * Always spins at the same speed; extra counts become a hold. At 120 bpm a pivot
+     * needs about 2 counts, a full turn 3 and a twirl 5.
+     * @param counts how many counts, eg: 4
      */
     //% blockId=dance_spin block="spin $style $direction for $counts counts"
-    //% counts.defl=2
+    //% counts.defl=4
     //% group="Moves" weight=90
     export function spin(style: DanceSpin, direction: DanceDirection, counts: number) {
         start()
@@ -360,8 +362,9 @@ namespace dance {
     }
 
     /**
-     * Sets how long one full turn takes, so spins and boxes turn the right amount.
-     * Time a full spin on your robot and enter it here.
+     * Sets how long one full turn takes at 60% spin speed, so spins and boxes turn
+     * the right amount. Time a full spin on your robot (robot motor tank 60% -60%)
+     * and enter it here.
      * @param ms milliseconds for one full turn, eg: 1200
      */
     //% blockId=dance_full_turn block="one full turn takes $ms ms"
@@ -393,19 +396,17 @@ namespace dance {
 
     // Turns on the spot by a number of turns within the given time. If the time
     // is longer than the turn needs, the robot turns and then waits, so it stays on the beat.
+    /**
+     * Turns on the spot at the calibrated spin speed, so the amount is reliable.
+     * Extra time becomes a hold. Too little time: the turn still finishes and the
+     * move runs over its counts (no hidden speed-up, which made turns inaccurate).
+     */
     function turn(direction: DanceDirection, turns: number, ms: number) {
         const needed = Math.round(turns * fullTurnMs)
         const s = direction === DanceDirection.Left ? -SPIN_SPEED : SPIN_SPEED
-        if (needed >= ms) {
-            // not enough time at the normal speed: spin faster (up to full speed)
-            const speed = Math.min(100, Math.round((SPIN_SPEED * needed) / Math.max(1, ms)))
-            const fast = direction === DanceDirection.Left ? -speed : speed
-            drive(fast, -fast, ms)
-        } else {
-            drive(s, -s, needed)
-            stop()
-            basic.pause(ms - needed)
-        }
+        drive(s, -s, needed)
+        stop()
+        if (ms > needed) basic.pause(ms - needed)
     }
 
     function scaleColor(color: number, step: number, steps: number): number {
