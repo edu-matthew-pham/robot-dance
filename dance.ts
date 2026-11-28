@@ -130,29 +130,39 @@ namespace dance {
         basic.pause(counts * count())
     }
 
+    /** Speed to use: the student's choice if given, otherwise the style's own */
+    function pick(speed: number, styleSpeed: number) {
+        return speed === undefined || speed === null || speed <= 0 ? styleSpeed : Math.clamp(5, 100, speed)
+    }
+
     /**
-     * Glides forward: walk, run or entrance
+     * Glides forward: walk, run or entrance. Lower the speed to travel less.
      * @param counts how many counts, eg: 4
+     * @param speed optional: how fast (percent); leave out for the style's speed, eg: 30
      */
-    //% blockId=dance_glide block="glide $style for $counts counts"
-    //% counts.defl=4
+    //% blockId=dance_glide block="glide $style for $counts counts||at speed $speed \\%"
+    //% counts.defl=4 speed.min=5 speed.max=100 speed.defl=30
+    //% expandableArgumentMode="toggle"
     //% group="Moves" weight=100
-    export function glide(style: DanceGlide, counts: number) {
+    export function glide(style: DanceGlide, counts: number, speed?: number) {
         start()
         const n = Math.max(1, Math.round(counts))
         if (style === DanceGlide.Run) {
+            const s = pick(speed, 80)
             for (let i = 0; i < n * 2; i++) {
                 setArms(i % 2 === 0 ? DanceArms.LeftUp : DanceArms.RightUp)
-                drive(80, 80, count() / 2)
+                drive(s, s, count() / 2)
             }
         } else if (style === DanceGlide.Entrance) {
+            const s = pick(speed, 35)
             setArms(DanceArms.BothUp)
             lightsOn()
-            drive(35, 35, n * count())
+            drive(s, s, n * count())
         } else {
+            const s = pick(speed, 40)
             for (let i = 0; i < n; i++) {
                 setArms(i % 2 === 0 ? DanceArms.LeftUp : DanceArms.RightUp)
-                drive(40, 40, count())
+                drive(s, s, count())
             }
         }
         stop()
@@ -212,23 +222,25 @@ namespace dance {
     }
 
     /**
-     * Traces a box: square, half box or big box
+     * Traces a box: square, half box or big box. Lower the speed for a smaller box.
      * @param counts how many counts, eg: 4
+     * @param speed optional: how fast (percent); leave out for the style's speed, eg: 30
      */
-    //% blockId=dance_box block="box $style $direction for $counts counts"
-    //% counts.defl=4
+    //% blockId=dance_box block="box $style $direction for $counts counts||at speed $speed \\%"
+    //% counts.defl=4 speed.min=5 speed.max=100 speed.defl=30
+    //% expandableArgumentMode="toggle"
     //% group="Moves" weight=85
-    export function box(style: DanceBox, direction: DanceDirection, counts: number) {
+    export function box(style: DanceBox, direction: DanceDirection, counts: number, speed?: number) {
         start()
         const total = Math.max(1, counts) * count()
         const sides = style === DanceBox.HalfBox ? 1 : 4
         const side = Math.idiv(total, sides)
-        const speed = style === DanceBox.BigBox ? 50 : 40
+        const s = pick(speed, style === DanceBox.BigBox ? 50 : 40)
         if (style === DanceBox.BigBox) setArms(DanceArms.BothUp)
         else if (style === DanceBox.HalfBox) setArms(direction === DanceDirection.Left ? DanceArms.LeftUp : DanceArms.RightUp)
         else setArms(DanceArms.BothDown)
         for (let i = 0; i < sides; i++) {
-            drive(speed, speed, Math.idiv(side, 2))
+            drive(s, s, Math.idiv(side, 2))
             turn(direction, 0.25, Math.idiv(side, 2))
         }
         stop()

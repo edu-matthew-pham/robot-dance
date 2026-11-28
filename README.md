@@ -25,6 +25,8 @@ Try it in the simulator: https://robotsim.learningwaypoints.com
 
 Every move lasts the number of counts you give it, so routines stay on the beat.
 
+glide and box have an optional speed (click ＋ on the block): `glide walk for 4 counts at speed 30 %`. Distance is speed × time, so a lower speed travels less in the same counts. Leave it out to use the style's own speed.
+
 **Arms and lights**
 - `arms both up / both level / both down / left up / right up`
 - `raise left arm 45° right arm 45°` (90 up, 0 level, -90 down; the mirrored servo angles are handled for you)
