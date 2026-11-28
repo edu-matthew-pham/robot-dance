@@ -130,8 +130,22 @@ namespace dance {
     //% group="Tempo" weight=85
     export function countsMs(counts: number): number {
         start()
-        showMove("your move", counts)
+        showMove(ownMoveName, counts)
         return Math.round(counts * count())
+    }
+
+    let ownMoveName = "your move"
+
+    /**
+     * Names your own move so the simulator's beat bar can show it.
+     * Put it at the top of your move's function. Does nothing on a real robot.
+     * @param name the move's name, eg: "victory glide"
+     */
+    //% blockId=dance_move_name block="move name $name"
+    //% name.defl="my move"
+    //% group="Tempo" weight=84
+    export function moveName(name: string) {
+        ownMoveName = name
     }
 
     /**
@@ -405,6 +419,7 @@ namespace dance {
      */
     //% shim=TD_NOOP blockHidden=true
     export function showMove(move: string, counts: number) {
+        if (move !== ownMoveName) ownMoveName = "your move"
         startBeatClock()
         control.simmessages.send("dance", Buffer.fromUTF8(JSON.stringify({ type: "move", move: move, counts: counts, bpm: bpm })), false)
     }

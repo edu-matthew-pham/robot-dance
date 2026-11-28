@@ -13,3 +13,4 @@ dance.raiseArms(30, -30)
 dance.lightsOff()
 
 robot.motorTank(40, 40, dance.countsMs(2))
+dance.moveName("test")

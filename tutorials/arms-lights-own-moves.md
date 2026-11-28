@@ -119,8 +119,11 @@ Make a new function for a move of your own. Here's one idea, a **victory glide**
 
 Change it however you like: different arms, colours, speeds or counts. The same footwork with different arms and lights can read as a completely different move.
 
+Start each of your moves with ``||dance:move name||`` and give it a name. The beat bar under the stage then shows which of your moves is running.
+
 ```blocks
 function victoryGlide () {
+    dance.moveName("victory glide")
     dance.setLightColor(0xffff00)
     dance.lightsOn()
     dance.setArms(DanceArms.BothUp)
@@ -145,6 +148,7 @@ function myWalk () {
     robot.motorStop()
 }
 function victoryGlide () {
+    dance.moveName("victory glide")
     dance.setLightColor(0xffff00)
     dance.lightsOn()
     dance.setArms(DanceArms.BothUp)
@@ -174,5 +178,5 @@ You can style moves with arms and lights, and build your own moves from simple b
 Next you'll take a move from a real dance and work out how to turn it into a robot move.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.4.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.4.1
 ```
