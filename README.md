@@ -35,3 +35,9 @@ Every move lasts the number of counts you give it, so routines stay on the beat.
 ## Use as extension
 
 In MakeCode for micro:bit, add an extension by URL: `https://github.com/edu-matthew-pham/robot-dance`
+
+## Licence
+
+- Code: [PolyForm Noncommercial 1.0.0](LICENSE.md). Free for any non-commercial use, including schools and teachers; ask for commercial use.
+- Tutorials (`tutorials/`): [CC BY-NC 4.0](tutorials/LICENSE.txt).
+- The robot extension it builds on is Microsoft's MIT-licensed `microbit-robot`.
