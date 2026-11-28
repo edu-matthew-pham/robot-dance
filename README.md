@@ -1,0 +1,37 @@
+# Robot dance
+
+Dance moves for micro:bit robots in MakeCode, timed to the beat.
+
+Built on the [robot extension](https://github.com/edu-matthew-pham/microbit-robot) (a fork of Microsoft's `microbit-robot` that adds the Kitronik :MOVE Motor and servo arm angles), so it works on any robot that extension supports. Arms and lights add expression; on robots without them the dance still runs.
+
+Try it in the simulator: https://robotsim.learningwaypoints.com
+
+## Blocks
+
+**Tempo**
+- `set tempo to 120 bpm` (also sets the tempo for music blocks, so music beats and dance counts match)
+- `one count (ms)`, `rest for 1 counts`
+
+**Moves** (six actions, three styles each)
+
+| Action | Styles |
+|---|---|
+| glide | walk, run, entrance |
+| rock | step touch, kick, bounce |
+| spin (left/right) | pivot (half turn), full turn, twirl (two turns) |
+| box (left/right) | square, half box, big box |
+| wiggle | shimmy, shake, groove |
+| pose | freeze, jazz hands, bow |
+
+Every move lasts the number of counts you give it, so routines stay on the beat.
+
+**Arms and lights**
+- `arms both up / both level / both down / left up / right up`
+- `raise left arm 45° right arm 45°` (90 up, 0 level, -90 down; the mirrored servo angles are handled for you)
+- `set dance light colour`, `lights on`, `lights off`
+
+**Tuning** (advanced): `one full turn takes 1200 ms`, so spins and boxes turn the right amount on your robot.
+
+## Use as extension
+
+In MakeCode for micro:bit, add an extension by URL: `https://github.com/edu-matthew-pham/robot-dance`

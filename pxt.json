@@ -1,0 +1,24 @@
+{
+    "name": "robot-dance",
+    "version": "0.1.0",
+    "description": "Dance moves for micro:bit robots: tempo, six actions with three styles each, arms and lights",
+    "dependencies": {
+        "core": "*",
+        "radio": "*",
+        "microbit-robot": "github:edu-matthew-pham/microbit-robot#v2.9.1"
+    },
+    "files": [
+        "README.md",
+        "dance.ts"
+    ],
+    "testFiles": [
+        "test.ts"
+    ],
+    "targetVersions": {
+        "target": "9.1.2"
+    },
+    "supportedTargets": [
+        "microbit"
+    ],
+    "preferredEditor": "blocksprj"
+}

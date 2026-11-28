@@ -1,0 +1,405 @@
+/**
+ * Dance moves for micro:bit robots.
+ *
+ * Six actions (glide, rock, spin, box, wiggle, pose), each with three styles,
+ * timed in counts at the song's tempo. Built on the robot extension, so it
+ * works on any robot that extension supports. Arms and lights add expression;
+ * robots without them still dance, the arm and light parts just do nothing.
+ */
+
+enum DanceGlide {
+    //% block="walk"
+    Walk,
+    //% block="run"
+    Run,
+    //% block="entrance"
+    Entrance,
+}
+
+enum DanceRock {
+    //% block="step touch"
+    StepTouch,
+    //% block="kick"
+    Kick,
+    //% block="bounce"
+    Bounce,
+}
+
+enum DanceSpin {
+    //% block="pivot (half turn)"
+    Pivot,
+    //% block="full turn"
+    FullTurn,
+    //% block="twirl (two turns)"
+    Twirl,
+}
+
+enum DanceBox {
+    //% block="square"
+    Square,
+    //% block="half box"
+    HalfBox,
+    //% block="big box"
+    BigBox,
+}
+
+enum DanceWiggle {
+    //% block="shimmy"
+    Shimmy,
+    //% block="shake"
+    Shake,
+    //% block="groove"
+    Groove,
+}
+
+enum DancePose {
+    //% block="freeze"
+    Freeze,
+    //% block="jazz hands"
+    JazzHands,
+    //% block="bow"
+    Bow,
+}
+
+enum DanceDirection {
+    //% block="left"
+    Left,
+    //% block="right"
+    Right,
+}
+
+enum DanceArms {
+    //% block="both up"
+    BothUp,
+    //% block="both level"
+    BothLevel,
+    //% block="both down"
+    BothDown,
+    //% block="left up, right down"
+    LeftUp,
+    //% block="right up, left down"
+    RightUp,
+}
+
+/**
+ * Dance moves timed to the beat
+ */
+//% weight=90 color="#e6007e" icon="" block="Dance"
+//% groups='["Tempo", "Moves", "Arms and lights", "Tuning"]'
+namespace dance {
+    let bpm = 120
+    let lightColor = 0xff00ff
+    let fullTurnMs = 1200 // time for one full turn at SPIN_SPEED; tune for your robot
+    let ready = false
+
+    const SPIN_SPEED = 60
+    // arm angles for "up", "level" and "down" (how far each arm is raised)
+    const UP = 60
+    const DOWN = -60
+
+    /**
+     * Sets the tempo in beats per minute. Also sets the tempo for music blocks,
+     * so "play note for 1 beat" and dance counts stay together.
+     * @param bpm beats per minute, eg: 120
+     */
+    //% blockId=dance_set_tempo block="set tempo to $value bpm"
+    //% value.min=40 value.max=200 value.defl=120
+    //% group="Tempo" weight=100
+    export function setTempo(value: number) {
+        bpm = Math.clamp(40, 200, value)
+        music.setTempo(bpm)
+    }
+
+    /**
+     * The length of one count (beat) in milliseconds at the current tempo
+     */
+    //% blockId=dance_beat block="one count (ms)"
+    //% group="Tempo" weight=90
+    export function count(): number {
+        return Math.idiv(60000, bpm)
+    }
+
+    /**
+     * Waits for a number of counts without moving
+     * @param counts how many counts, eg: 1
+     */
+    //% blockId=dance_rest block="rest for $counts counts"
+    //% counts.defl=1
+    //% group="Tempo" weight=80
+    export function rest(counts: number) {
+        basic.pause(counts * count())
+    }
+
+    /**
+     * Glides forward: walk, run or entrance
+     * @param counts how many counts, eg: 4
+     */
+    //% blockId=dance_glide block="glide $style for $counts counts"
+    //% counts.defl=4
+    //% group="Moves" weight=100
+    export function glide(style: DanceGlide, counts: number) {
+        start()
+        const n = Math.max(1, Math.round(counts))
+        if (style === DanceGlide.Run) {
+            for (let i = 0; i < n * 2; i++) {
+                setArms(i % 2 === 0 ? DanceArms.LeftUp : DanceArms.RightUp)
+                drive(80, 80, count() / 2)
+            }
+        } else if (style === DanceGlide.Entrance) {
+            setArms(DanceArms.BothUp)
+            lightsOn()
+            drive(35, 35, n * count())
+        } else {
+            for (let i = 0; i < n; i++) {
+                setArms(i % 2 === 0 ? DanceArms.LeftUp : DanceArms.RightUp)
+                drive(40, 40, count())
+            }
+        }
+        stop()
+    }
+
+    /**
+     * Rocks forward and back: step touch, kick or bounce
+     * @param counts how many counts, eg: 2
+     */
+    //% blockId=dance_rock block="rock $style for $counts counts"
+    //% counts.defl=2
+    //% group="Moves" weight=95
+    export function rock(style: DanceRock, counts: number) {
+        start()
+        const n = Math.max(1, Math.round(counts))
+        const c = count()
+        for (let i = 0; i < n; i++) {
+            if (style === DanceRock.Kick) {
+                setArms(DanceArms.RightUp)
+                lightsOn()
+                drive(70, 70, c / 4)
+                drive(-70, -70, c / 4)
+                setArms(DanceArms.BothDown)
+                lightsOff()
+                stop()
+                basic.pause(c / 2)
+            } else if (style === DanceRock.Bounce) {
+                setArms(i % 2 === 0 ? DanceArms.LeftUp : DanceArms.RightUp)
+                drive(50, 50, c / 4)
+                drive(-50, -50, c / 4)
+                drive(50, 50, c / 4)
+                drive(-50, -50, c / 4)
+            } else {
+                setArms(DanceArms.BothLevel)
+                drive(35, 35, c / 2)
+                drive(-35, -35, c / 2)
+            }
+        }
+        stop()
+    }
+
+    /**
+     * Spins on the spot: pivot (half turn), full turn or twirl (two turns)
+     * @param counts how many counts, eg: 2
+     */
+    //% blockId=dance_spin block="spin $style $direction for $counts counts"
+    //% counts.defl=2
+    //% group="Moves" weight=90
+    export function spin(style: DanceSpin, direction: DanceDirection, counts: number) {
+        start()
+        const turns = style === DanceSpin.Pivot ? 0.5 : style === DanceSpin.FullTurn ? 1 : 2
+        if (style === DanceSpin.FullTurn) setArms(DanceArms.BothLevel)
+        if (style === DanceSpin.Twirl) setArms(DanceArms.BothUp)
+        turn(direction, turns, Math.max(1, counts) * count())
+        if (style === DanceSpin.Twirl) lightsOn()
+        stop()
+    }
+
+    /**
+     * Traces a box: square, half box or big box
+     * @param counts how many counts, eg: 4
+     */
+    //% blockId=dance_box block="box $style $direction for $counts counts"
+    //% counts.defl=4
+    //% group="Moves" weight=85
+    export function box(style: DanceBox, direction: DanceDirection, counts: number) {
+        start()
+        const total = Math.max(1, counts) * count()
+        const sides = style === DanceBox.HalfBox ? 1 : 4
+        const side = Math.idiv(total, sides)
+        const speed = style === DanceBox.BigBox ? 50 : 40
+        if (style === DanceBox.BigBox) setArms(DanceArms.BothUp)
+        else if (style === DanceBox.HalfBox) setArms(direction === DanceDirection.Left ? DanceArms.LeftUp : DanceArms.RightUp)
+        else setArms(DanceArms.BothDown)
+        for (let i = 0; i < sides; i++) {
+            drive(speed, speed, Math.idiv(side, 2))
+            turn(direction, 0.25, Math.idiv(side, 2))
+        }
+        stop()
+    }
+
+    /**
+     * Wiggles left and right on the spot: shimmy, shake or groove
+     * @param counts how many counts, eg: 2
+     */
+    //% blockId=dance_wiggle block="wiggle $style for $counts counts"
+    //% counts.defl=2
+    //% group="Moves" weight=80
+    export function wiggle(style: DanceWiggle, counts: number) {
+        start()
+        const c = count()
+        const n = Math.max(1, Math.round(counts))
+        // shimmy: quarter-count wiggles; shake: sharp eighth-count wiggles; groove: half-count sways
+        const step = style === DanceWiggle.Shimmy ? c / 4 : style === DanceWiggle.Shake ? c / 8 : c / 2
+        const speed = style === DanceWiggle.Groove ? 40 : 70
+        const steps = Math.round((n * c) / step)
+        if (style === DanceWiggle.Shake) lightsOn()
+        for (let i = 0; i < steps; i++) {
+            const left = i % 2 === 0
+            if (style !== DanceWiggle.Shake) setArms(left ? DanceArms.LeftUp : DanceArms.RightUp)
+            drive(left ? -speed : speed, left ? speed : -speed, step)
+        }
+        if (style === DanceWiggle.Shake) lightsOff()
+        stop()
+    }
+
+    /**
+     * Strikes a pose: freeze, jazz hands or bow
+     * @param counts how many counts, eg: 1
+     */
+    //% blockId=dance_pose block="pose $style for $counts counts"
+    //% counts.defl=1
+    //% group="Moves" weight=75
+    export function pose(style: DancePose, counts: number) {
+        start()
+        stop()
+        const total = Math.max(1, counts) * count()
+        if (style === DancePose.JazzHands) {
+            setArms(DanceArms.BothUp)
+            const flashes = Math.max(2, Math.round((total * 4) / count()))
+            for (let i = 0; i < flashes; i++) {
+                if (i % 2 === 0) lightsOn()
+                else lightsOff()
+                basic.pause(Math.idiv(total, flashes))
+            }
+            lightsOff()
+        } else if (style === DancePose.Bow) {
+            setArms(DanceArms.BothDown)
+            // lights fade out over the pose
+            const steps = 5
+            for (let i = steps; i >= 0; i--) {
+                robot.setColor(scaleColor(lightColor, i, steps))
+                basic.pause(Math.idiv(total, steps + 1))
+            }
+        } else {
+            setArms(DanceArms.LeftUp)
+            lightsOn()
+            basic.pause(total)
+        }
+    }
+
+    /**
+     * Moves both arms to a position
+     */
+    //% blockId=dance_arms block="arms $position"
+    //% group="Arms and lights" weight=100
+    export function setArms(position: DanceArms) {
+        const left = position === DanceArms.BothUp || position === DanceArms.LeftUp ? UP : position === DanceArms.BothLevel ? 0 : DOWN
+        const right = position === DanceArms.BothUp || position === DanceArms.RightUp ? UP : position === DanceArms.BothLevel ? 0 : DOWN
+        raiseArms(left, right)
+    }
+
+    /**
+     * Raises each arm by an angle: 90 straight up, 0 level, -90 straight down.
+     * The two servos face opposite ways, so the same raise uses mirrored servo angles.
+     * @param left how far the left arm is raised, eg: 45
+     * @param right how far the right arm is raised, eg: 45
+     */
+    //% blockId=dance_raise_arms block="raise left arm $left ° right arm $right °"
+    //% left.min=-90 left.max=90 right.min=-90 right.max=90
+    //% group="Arms and lights" weight=90
+    export function raiseArms(left: number, right: number) {
+        robot.armAngle(0, 90 - Math.clamp(-90, 90, left))
+        robot.armAngle(1, 90 + Math.clamp(-90, 90, right))
+    }
+
+    /**
+     * Sets the colour the lights use in dance moves
+     */
+    //% blockId=dance_light_color block="set dance light colour $color"
+    //% color.shadow=colorNumberPicker
+    //% group="Arms and lights" weight=80
+    export function setLightColor(color: number) {
+        lightColor = color
+    }
+
+    /**
+     * Turns the lights on in the dance light colour
+     */
+    //% blockId=dance_lights_on block="lights on"
+    //% group="Arms and lights" weight=70
+    export function lightsOn() {
+        robot.setColor(lightColor)
+    }
+
+    /**
+     * Turns the lights off
+     */
+    //% blockId=dance_lights_off block="lights off"
+    //% group="Arms and lights" weight=60
+    export function lightsOff() {
+        robot.setColor(0)
+    }
+
+    /**
+     * Sets how long one full turn takes, so spins and boxes turn the right amount.
+     * Time a full spin on your robot and enter it here.
+     * @param ms milliseconds for one full turn, eg: 1200
+     */
+    //% blockId=dance_full_turn block="one full turn takes $ms ms"
+    //% ms.defl=1200
+    //% group="Tuning" weight=10 advanced=true
+    export function setFullTurnTime(ms: number) {
+        fullTurnMs = Math.max(200, ms)
+    }
+
+    // --- helpers --------------------------------------------------------------
+
+    function start() {
+        if (ready) return
+        ready = true
+        // crisp moves, and keep the micro:bit's LEDs free for students' own pictures
+        robot.setAssist(RobotAssist.Speed, false)
+        robot.setAssist(RobotAssist.Display, false)
+        robot.setAssist(RobotAssist.LineFollowing, false)
+    }
+
+    function drive(left: number, right: number, ms: number) {
+        robot.motorTank(left, right)
+        basic.pause(Math.max(0, Math.round(ms)))
+    }
+
+    function stop() {
+        robot.motorStop()
+    }
+
+    // Turns on the spot by a number of turns within the given time. If the time
+    // is longer than the turn needs, the robot turns and then waits, so it stays on the beat.
+    function turn(direction: DanceDirection, turns: number, ms: number) {
+        const needed = Math.round(turns * fullTurnMs)
+        const s = direction === DanceDirection.Left ? -SPIN_SPEED : SPIN_SPEED
+        if (needed >= ms) {
+            // not enough time at the normal speed: spin faster (up to full speed)
+            const speed = Math.min(100, Math.round((SPIN_SPEED * needed) / Math.max(1, ms)))
+            const fast = direction === DanceDirection.Left ? -speed : speed
+            drive(fast, -fast, ms)
+        } else {
+            drive(s, -s, needed)
+            stop()
+            basic.pause(ms - needed)
+        }
+    }
+
+    function scaleColor(color: number, step: number, steps: number): number {
+        const r = Math.idiv(((color >> 16) & 0xff) * step, steps)
+        const g = Math.idiv(((color >> 8) & 0xff) * step, steps)
+        const b = Math.idiv((color & 0xff) * step, steps)
+        return (r << 16) | (g << 8) | b
+    }
+}
