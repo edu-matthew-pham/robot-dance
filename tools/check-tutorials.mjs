@@ -85,7 +85,7 @@ for (const file of tutorials) {
             }
             results.push({ tutorial: name, step: n + 1, title: step.title, mode, ok, log })
             console.log(`${ok ? "ok  " : "FAIL"} ${name} step ${n + 1} (${step.title}) [${mode}]`)
-            if (!ok) console.log(log.split("\n").filter((l) => /error|Error/.test(l)).slice(0, 10).join("\n"))
+            if (!ok) console.log(log.split("\n").slice(-25).join("\n"))
         }
     })
 }
