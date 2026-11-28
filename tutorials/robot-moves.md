@@ -34,7 +34,7 @@ robot.motorStop()
 
 ## Speed and time
 
-Try changing the speed and the time, and watch how far the robot goes.
+Try changing the speed and the time, and watch how far the robot goes. Change **both** wheel numbers together to keep driving straight.
 
 How far it travels depends on both: **distance = speed × time**. Faster for the same time goes further, and so does the same speed for longer.
 
@@ -48,9 +48,21 @@ robot.motorTank(-50, -50, 1000)
 robot.motorStop()
 ```
 
+## Curves
+
+Now make the two wheel numbers **different**, for example left **60%** and right **30%**.
+
+The faster wheel travels further, so the robot curves towards the slower side. Curves and arcs are useful in a dance, like a dancer sweeping across the stage.
+
+```blocks
+robot.kitronikMoveMotor.start()
+robot.motorTank(60, 30, 2000)
+robot.motorStop()
+```
+
 ## Spin on the spot
 
-To spin, turn the wheels in **opposite directions**: left wheel **60%**, right wheel **-60%**.
+Push the difference all the way: turn the wheels in **opposite directions**, left wheel **60%** and right wheel **-60%**.
 
 The robot turns on the spot instead of driving. Swap them (**-60%** and **60%**) to spin the other way.
 
