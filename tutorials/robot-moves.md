@@ -92,6 +92,8 @@ The stage is a good start, but the real robot is what counts. Download your code
 
 You'll probably need a different time from the one on the stage. The floor makes a big difference: in one test, the same spin turned roughly 300° on a wooden floor but only about 190° on carpet. Your numbers will be different, which is why you test your own. Robots also slow down as batteries run low.
 
+Run it a few times. It won't land in exactly the same place every time: the wheels slip a little, and the motors change slightly as the batteries drain. That's normal for a robot that turns by time, so pick the time that's right **on average**. (Robots that need exact turns use sensors, like a compass, to check how far they've really turned.)
+
 Write down your **full-turn time at 60%** and where you tested it.
 
 ## There and back
