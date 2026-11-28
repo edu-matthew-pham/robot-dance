@@ -128,5 +128,5 @@ Your robot can drive and spin, and you know its full-turn time.
 Keep that number. Next you'll time moves to the beat of a song, and later the Dance blocks will use your full-turn time so every spin turns the right amount.
 
 ```package
-microbit-robot=github:edu-matthew-pham/microbit-robot#v2.9.2
+microbit-robot=github:edu-matthew-pham/microbit-robot#v2.9.3
 ```
