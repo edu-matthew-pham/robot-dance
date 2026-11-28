@@ -120,6 +120,21 @@ namespace dance {
     }
 
     /**
+     * How long a number of counts lasts in milliseconds at the current tempo.
+     * Use it in any "ms" slot so your own moves stay on the beat:
+     * robot motor tank 40 40 for (2 counts) ms
+     * @param counts how many counts, eg: 2
+     */
+    //% blockId=dance_counts_ms block="$counts counts"
+    //% counts.defl=2
+    //% group="Tempo" weight=85
+    export function countsMs(counts: number): number {
+        start()
+        showMove("your move", counts)
+        return Math.round(counts * count())
+    }
+
+    /**
      * Waits for a number of counts without moving
      * @param counts how many counts, eg: 1
      */
