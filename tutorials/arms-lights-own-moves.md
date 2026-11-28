@@ -178,5 +178,5 @@ You can style moves with arms and lights, and build your own moves from simple b
 Next you'll take a move from a real dance and work out how to turn it into a robot move.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.4.1
+robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0
 ```

@@ -1,0 +1,138 @@
+# Conductor: music and a start cue
+
+## Conductor @showdialog
+
+In a performance, the music and the dancers start together. Here, a second micro:bit is the **conductor**: it plays the music and tells your robot when to start, using **radio**.
+
+The conductor is just a micro:bit in someone's hand. Your robot's micro:bit listens for its cue.
+
+## One program for both
+
+The start code is ready: the robot, the tempo, your turn time, and ``||radio:radio set group 1||``.
+
+The **same program** goes on both micro:bits, the conductor's and the robot's. Each one only reacts to the parts that matter to it: the conductor to its button, the robot to the radio message.
+
+A radio **group** is like a channel. Micro:bits only hear messages in their own group.
+
+```template
+robot.kitronikMoveMotor.start()
+dance.setTempo(120)
+dance.setFullTurnTime(1300)
+radio.setGroup(1)
+```
+
+## The conductor's cue
+
+Add ``||input:on button A pressed||``. Inside it, put ``||radio:radio send string "start"||``.
+
+This is the conductor's job: press A, and the word "start" goes out by radio.
+
+```blocks
+input.onButtonPressed(Button.A, function () {
+    radio.sendString("start")
+})
+robot.kitronikMoveMotor.start()
+dance.setTempo(120)
+dance.setFullTurnTime(1300)
+radio.setGroup(1)
+```
+
+## Start the music
+
+Under the radio block, add ``||music:play melody||`` and pick a song. Set it to play **in background**, so the music keeps going while the code moves on.
+
+The cue goes first, then the music, so the robot and the song start together.
+
+```blocks
+input.onButtonPressed(Button.A, function () {
+    radio.sendString("start")
+    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.InBackground)
+})
+robot.kitronikMoveMotor.start()
+dance.setTempo(120)
+dance.setFullTurnTime(1300)
+radio.setGroup(1)
+```
+
+## The robot's part
+
+Add ``||radio:on radio received receivedString||``. Inside it, check the message is "start", then dance.
+
+Use a few moves you know: a glide, a spin and a pose. This runs on the robot's micro:bit when the cue arrives.
+
+```blocks
+input.onButtonPressed(Button.A, function () {
+    radio.sendString("start")
+    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.InBackground)
+})
+radio.onReceivedString(function (receivedString) {
+    if (receivedString == "start") {
+        dance.glide(DanceGlide.Walk, 4)
+        dance.spin(DanceSpin.Pivot, DanceDirection.Left, 2)
+        dance.pose(DancePose.JazzHands, 2)
+    }
+})
+robot.kitronikMoveMotor.start()
+dance.setTempo(120)
+dance.setFullTurnTime(1300)
+radio.setGroup(1)
+```
+
+## Try it
+
+Press **A** on micro:bit 1, the conductor.
+
+A second micro:bit appears beside it: that's your robot's micro:bit. The music plays, and the robot dances on the stage.
+
+Under each micro:bit you can see its role. The conductor never appears on the stage, because in real life it's just a micro:bit in someone's hand.
+
+## One tempo for both
+
+``||dance:set tempo||`` sets the speed of the music **and** the length of a count, so the robot and the song stay together.
+
+Try **100**, then **140**. Both slow down or speed up together.
+
+## More cues
+
+A conductor can cue more than the start. Add ``||input:on button B pressed||`` that sends "pose", and make the robot do a pose when it hears it.
+
+Now you can start the dance, and call a pose at the moment you choose. Later you could use cues to start each section of your routine.
+
+```blocks
+input.onButtonPressed(Button.A, function () {
+    radio.sendString("start")
+    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.InBackground)
+})
+input.onButtonPressed(Button.B, function () {
+    radio.sendString("pose")
+})
+radio.onReceivedString(function (receivedString) {
+    if (receivedString == "start") {
+        dance.glide(DanceGlide.Walk, 4)
+        dance.spin(DanceSpin.Pivot, DanceDirection.Left, 2)
+        dance.pose(DancePose.JazzHands, 2)
+    } else if (receivedString == "pose") {
+        dance.pose(DancePose.Freeze, 2)
+    }
+})
+robot.kitronikMoveMotor.start()
+dance.setTempo(120)
+dance.setFullTurnTime(1300)
+radio.setGroup(1)
+```
+
+## On real micro:bits
+
+Download the same program to **both** micro:bits: the one in your robot, and the conductor in your hand. Press A on the conductor.
+
+Pick your own **group number** (ask your teacher), so other teams' conductors don't start your robot. Both of your micro:bits need the same number.
+
+## Well done
+
+Your robot now starts on a cue, in time with the music, the way a dancer waits for the conductor.
+
+Next you'll add arms and lights, and make moves of your own.
+
+```package
+robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0
+```
