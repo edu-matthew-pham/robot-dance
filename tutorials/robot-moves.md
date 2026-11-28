@@ -20,13 +20,11 @@ robot.kitronikMoveMotor.start()
 
 From ``||robot:Robot||``, add ``||robot:robot motor tank||`` under the start block.
 
-Watch the stage: the robot races off and hits the wall. The block starts at **100%**, which is flat out. Change both speeds to **50%**, then click its **＋** and set the time to **1000 ms** (1 second).
+Watch the stage: the robot drives until it hits the wall. Nothing has told it to stop!
 
-Then add ``||robot:robot motor stop||``.
+Click the block's **＋** and set the time to **1000 ms** (1 second). Then add ``||robot:robot motor stop||`` underneath. The time says how long to keep going before the next block, and the stop block ends the move.
 
-**Tank** sets each wheel's speed separately: left wheel, then right wheel. Both at **50%** drives straight forward.
-
-The time says how long to keep going before the next block. Without the stop block, the robot keeps driving!
+**Tank** sets each wheel's speed separately: left wheel, then right wheel. It starts at **100%**, which is flat out, so change both to **50%** to keep the robot well away from the walls.
 
 ```blocks
 robot.kitronikMoveMotor.start()
