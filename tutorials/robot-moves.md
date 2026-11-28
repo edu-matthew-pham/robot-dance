@@ -117,6 +117,10 @@ robot.motorTank(50, 50, 1000)
 robot.motorStop()
 ```
 
+```ghost
+basic.pause(200)
+```
+
 ## Well done
 
 Your robot can drive and spin, and you know its full-turn time.
