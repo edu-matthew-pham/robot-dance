@@ -85,7 +85,7 @@ enum DanceArms {
  * Dance moves timed to the beat
  */
 //% weight=90 color="#e6007e" icon="" block="Dance"
-//% groups='["Tempo", "Moves", "Arms and lights", "Tuning"]'
+//% groups='["Tempo", "Moves", "Arms and lights", "Crew", "Tuning"]'
 namespace dance {
     let bpm = 120
     let lightColor = 0xff00ff
@@ -133,6 +133,55 @@ namespace dance {
         showMove(ownMoveName, counts)
         return Math.round(counts * count())
     }
+
+    let dancerNum = 1
+    let simDancer = -1 // dancer number from the simulator's crew roles, -1 until it arrives
+    let inSim = false
+
+    /**
+     * Sets this robot's dancer number. Every robot in a crew runs the same code;
+     * set a different number on each robot's micro:bit before downloading.
+     * In the simulator, each micro:bit's number comes from its role instead.
+     * @param n the dancer number, eg: 1
+     */
+    //% blockId=dance_set_dancer block="set dancer number to $n"
+    //% n.min=1 n.max=9 n.defl=1
+    //% group="Crew" weight=100
+    export function setDancerNumber(n: number) {
+        dancerNum = n
+    }
+
+    /**
+     * Which dancer this robot is, so one program can give each dancer its own
+     * part: if dancer number = 1, do the solo. 0 means the conductor (simulator).
+     */
+    //% blockId=dance_dancer_number block="dancer number"
+    //% group="Crew" weight=90
+    export function dancerNumber(): number {
+        if (inSim) {
+            // the simulator sends each micro:bit its role just after the program starts
+            let waited = 0
+            while (simDancer < 0 && waited < 1000) {
+                basic.pause(20)
+                waited += 20
+            }
+            if (simDancer >= 0) return simDancer
+        }
+        return dancerNum
+    }
+
+    /**
+     * Listens for this micro:bit's role from the simulator. Does nothing on a real micro:bit.
+     */
+    //% shim=TD_NOOP blockHidden=true
+    export function listenForRole() {
+        inSim = true
+        control.simmessages.onReceived("dance", (b: Buffer) => {
+            const msg = JSON.parse(b.toString())
+            if (msg && msg.type === "role") simDancer = msg.dancer
+        })
+    }
+    listenForRole()
 
     let ownMoveName = "your move"
 

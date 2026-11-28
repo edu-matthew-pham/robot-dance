@@ -14,3 +14,5 @@ dance.lightsOff()
 
 robot.motorTank(40, 40, dance.countsMs(2))
 dance.moveName("test")
+dance.setDancerNumber(2)
+if (dance.dancerNumber() == 2) dance.rest(1)
