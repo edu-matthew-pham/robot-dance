@@ -9,4 +9,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install -g makecode
-      - run: makecode -f size
+      # V2 only: the original micro:bit (V1) has too little flash for full routines
+      - run: makecode --hw mbcodal -f size
