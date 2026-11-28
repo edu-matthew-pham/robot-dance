@@ -19,7 +19,7 @@ Try changing a style (for example **walk** to **run**) and watch what changes.
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setLightColor(0xff00ff)
-dance.glide(DanceGlide.Entrance, 4)
+dance.glide(DanceGlide.Entrance, 4, 25)
 dance.pose(DancePose.JazzHands, 2)
 dance.rock(DanceRock.StepTouch, 4)
 dance.rock(DanceRock.Kick, 2)
@@ -32,5 +32,5 @@ dance.pose(DancePose.Bow, 4)
 ```
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.1.1
+robot-dance=github:edu-matthew-pham/robot-dance#v0.2.0
 ```
