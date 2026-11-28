@@ -5,7 +5,7 @@
 // MakeCode project in built/tutorial-checks/, built twice:
 //   pinned:  with the package versions the tutorial names (what students get now)
 //   current: with this checkout of robot-dance (what the next release would give)
-// Then each project is built with `makecode build`.
+// Then each project is built with `makecode build`, for micro:bit V2.
 //
 // Usage: node tools/check-tutorials.mjs [tutorial-name ...]
 import fs from "node:fs"
@@ -42,6 +42,10 @@ function packages(md) {
     return deps
 }
 
+const own = JSON.parse(fs.readFileSync(path.join(root, "pxt.json"), "utf8"))
+const ownDeps = { ...own.dependencies }
+delete ownDeps.core
+
 fs.rmSync(outDir, { recursive: true, force: true })
 const results = []
 const tutorials = fs.readdirSync(path.join(root, "tutorials")).filter((f) => f.endsWith(".md"))
@@ -53,22 +57,27 @@ for (const file of tutorials) {
     const modes = { pinned }
     // current checkout: swap robot-dance for this folder (tutorials without it stay pinned only)
     if (pinned["robot-dance"]) {
+        // the extension's own files go into the project, with its own dependencies
         const cur = { ...pinned }
         delete cur["robot-dance"]
-        modes.current = { ...cur, "robot-dance": "file:" + root }
+        modes.current = { ...cur, ...ownDeps }
     }
     steps(md).forEach((step, n) => {
         for (const [mode, deps] of Object.entries(modes)) {
             const dir = path.join(outDir, `${name}-${String(n + 1).padStart(2, "0")}-${mode}`)
             fs.mkdirSync(dir, { recursive: true })
             fs.writeFileSync(path.join(dir, "main.ts"), step.code)
+            const extra = mode === "current" ? own.files.filter((f) => f.endsWith(".ts")) : []
+            for (const f of extra) fs.copyFileSync(path.join(root, f), path.join(dir, f))
             fs.writeFileSync(
                 path.join(dir, "pxt.json"),
                 JSON.stringify(
                     {
                         name: `${name}-${n + 1}`,
                         dependencies: { core: "*", radio: "*", ...deps },
-                        files: ["main.ts"],
+                        files: [...extra, "main.ts"],
+                        // students use micro:bit V2 only
+                        disablesVariants: ["mbdal"],
                         supportedTargets: ["microbit"],
                     },
                     null,
