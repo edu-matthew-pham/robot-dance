@@ -233,6 +233,7 @@ namespace dance {
      * @param speed optional: how fast (percent); leave out for the style's speed, eg: 30
      */
     //% blockId=dance_box block="box $style $direction for $counts counts||at speed $speed \\%"
+    //% inlineInputMode=inline
     //% counts.defl=4 speed.min=5 speed.max=100 speed.defl=30
     //% expandableArgumentMode="toggle"
     //% group="Moves" weight=85
