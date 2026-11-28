@@ -96,6 +96,8 @@ You'll probably need a different time from the one on the stage. The floor makes
 
 Run it a few times. It won't land in exactly the same place every time: the wheels slip a little, and the motors change slightly as the batteries drain. That's normal for a robot that turns by time, so pick the time that's right **on average**. (Robots that need exact turns use sensors, like a compass, to check how far they've really turned.)
 
+Don't chase perfection. Close enough is good enough: a dance is judged on its ideas and how it moves, not on landing to the exact centimetre. Tune until it looks right, then move on.
+
 Write down your **full-turn time at 60%** and where you tested it.
 
 ## There and back
