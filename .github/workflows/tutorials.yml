@@ -1,0 +1,18 @@
+name: Tutorial step check
+# Builds the code of every tutorial step, with the package versions each tutorial
+# names (what students get) and with this commit (what the next release would give).
+on:
+  push:
+    paths: ["tutorials/**", "*.ts", "pxt.json", "tools/check-tutorials.mjs", ".github/workflows/tutorials.yml"]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install -g makecode
+      - run: node tools/check-tutorials.mjs
