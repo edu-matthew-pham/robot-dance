@@ -9,5 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install -g makecode
-      # V2 only: the original micro:bit (V1) has too little flash for full routines
-      - run: makecode --hw mbcodal -f size
+      # Builds for V1 and V2. Only V2 is supported for full routines; test.ts is
+      # kept small enough to also fit V1 so this still checks that the code compiles.
+      - run: makecode -f size

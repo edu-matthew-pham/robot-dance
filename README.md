@@ -34,6 +34,8 @@ glide and box have an optional speed (click ＋ on the block): `glide walk for 4
 
 **Tuning** (advanced): `one full turn takes 1200 ms`, so spins and boxes turn the right amount on your robot.
 
+**Hardware:** made for micro:bit V2. The original micro:bit (V1) has much less space, so longer routines may not fit.
+
 ## Use as extension
 
 In MakeCode for micro:bit, add an extension by URL: `https://github.com/edu-matthew-pham/robot-dance`
