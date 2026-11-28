@@ -1,4 +1,4 @@
-# Write your own music (optional)
+# Write your own music
 
 ## Your own music @showdialog
 
@@ -98,6 +98,8 @@ If a move runs over, the next phrase starts late. Give spins enough counts, or u
 ## Well done
 
 You wrote music in phrases and matched moves to each one. A real routine works the same way: plan it phrase by phrase.
+
+Next you'll add arms and lights, and make moves of your own.
 
 ```package
 robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0

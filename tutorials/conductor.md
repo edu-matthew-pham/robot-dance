@@ -148,7 +148,7 @@ music.setBuiltInSpeakerEnabled(false)
 
 Your robot now starts on a cue, in time with the music, the way a dancer waits for the conductor.
 
-Next you'll add arms and lights, and make moves of your own.
+Next you'll write your own music, phrase by phrase.
 
 ```package
 robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0

@@ -124,7 +124,7 @@ Download and test. The Dance blocks start and stop the motors more sharply than 
 
 You can time moves to a beat by hand, and you know why the Dance blocks help: change one tempo number and the whole dance stays on the beat.
 
-Next you'll add arms and lights to give each move some style.
+Next you'll start your robot on a cue from a conductor, with music.
 
 ```package
 robot-dance=github:edu-matthew-pham/robot-dance#v0.3.3
