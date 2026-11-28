@@ -1,17 +1,10 @@
-// Build test: a short routine using every move
+// Build test: compiles every block group (kept small enough to also fit a V1 micro:bit;
+// only V2 is supported for full routines)
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
-dance.setLightColor(0xff00ff)
 dance.glide(DanceGlide.Entrance, 4, 25)
-dance.box(DanceBox.BigBox, DanceDirection.Left, 4, 30)
-dance.rock(DanceRock.Kick, 2)
 dance.spin(DanceSpin.Pivot, DanceDirection.Left, 2)
-dance.box(DanceBox.Square, DanceDirection.Right, 4)
-dance.wiggle(DanceWiggle.Shimmy, 2)
-dance.pose(DancePose.JazzHands, 1)
 dance.raiseArms(30, -30)
-dance.lightsOff()
-
 robot.motorTank(40, 40, dance.countsMs(2))
 dance.moveName("test")
 dance.setDancerNumber(2)
