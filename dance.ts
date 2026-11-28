@@ -127,6 +127,7 @@ namespace dance {
     //% counts.defl=1
     //% group="Tempo" weight=80
     export function rest(counts: number) {
+        showMove("rest", counts)
         basic.pause(counts * count())
     }
 
@@ -146,6 +147,7 @@ namespace dance {
     //% group="Moves" weight=100
     export function glide(style: DanceGlide, counts: number, speed?: number) {
         start()
+        showMove("glide " + ["walk", "run", "entrance"][style], counts)
         const n = Math.max(1, Math.round(counts))
         if (style === DanceGlide.Run) {
             const s = pick(speed, 80)
@@ -177,6 +179,7 @@ namespace dance {
     //% group="Moves" weight=95
     export function rock(style: DanceRock, counts: number) {
         start()
+        showMove("rock " + ["step touch", "kick", "bounce"][style], counts)
         const n = Math.max(1, Math.round(counts))
         const c = count()
         for (let i = 0; i < n; i++) {
@@ -215,6 +218,7 @@ namespace dance {
     //% group="Moves" weight=90
     export function spin(style: DanceSpin, direction: DanceDirection, counts: number) {
         start()
+        showMove("spin " + ["pivot", "full turn", "twirl"][style] + (direction === DanceDirection.Left ? " left" : " right"), counts)
         const turns = style === DanceSpin.Pivot ? 0.5 : style === DanceSpin.FullTurn ? 1 : 2
         if (style === DanceSpin.FullTurn) setArms(DanceArms.BothLevel)
         if (style === DanceSpin.Twirl) setArms(DanceArms.BothUp)
@@ -234,6 +238,7 @@ namespace dance {
     //% group="Moves" weight=85
     export function box(style: DanceBox, direction: DanceDirection, counts: number, speed?: number) {
         start()
+        showMove("box " + ["square", "half box", "big box"][style], counts)
         const total = Math.max(1, counts) * count()
         const sides = style === DanceBox.HalfBox ? 1 : 4
         const side = Math.idiv(total, sides)
@@ -257,6 +262,7 @@ namespace dance {
     //% group="Moves" weight=80
     export function wiggle(style: DanceWiggle, counts: number) {
         start()
+        showMove("wiggle " + ["shimmy", "shake", "groove"][style], counts)
         const c = count()
         const n = Math.max(1, Math.round(counts))
         // shimmy: quarter-count wiggles; shake: sharp eighth-count wiggles; groove: half-count sways
@@ -282,6 +288,7 @@ namespace dance {
     //% group="Moves" weight=75
     export function pose(style: DancePose, counts: number) {
         start()
+        showMove("pose " + ["freeze", "jazz hands", "bow"][style], counts)
         stop()
         const total = Math.max(1, counts) * count()
         if (style === DancePose.JazzHands) {
@@ -375,6 +382,15 @@ namespace dance {
     }
 
     // --- helpers --------------------------------------------------------------
+
+    /**
+     * Tells the simulator which move is starting, for its beat display.
+     * Does nothing on a real micro:bit.
+     */
+    //% shim=TD_NOOP blockHidden=true
+    export function showMove(move: string, counts: number) {
+        control.simmessages.send("dance", Buffer.fromUTF8(JSON.stringify({ type: "move", move: move, counts: counts, bpm: bpm })), false)
+    }
 
     function start() {
         if (ready) return

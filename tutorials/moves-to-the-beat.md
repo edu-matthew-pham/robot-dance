@@ -76,6 +76,10 @@ Each move lasts a number of **counts** (beats). No ms, no maths.
 
 The spin uses your full-turn time, so a **pivot** (half turn) turns the right amount. If it has more counts than it needs, it holds still for the rest, just like your pause.
 
+You might see the arms move too. Each Dance move has its own arm style built in. You'll learn to change it in the next tutorial.
+
+Under the stage, the **beat bar** counts 1, 2, 3, 4 and shows which move is running, so you can check each move lands on the beat.
+
 ```blocks
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
@@ -121,5 +125,5 @@ You can time moves to a beat by hand, and you know why the Dance blocks help: ch
 Next you'll add arms and lights to give each move some style.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.3.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.3.1
 ```
