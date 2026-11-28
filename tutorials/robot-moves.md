@@ -18,7 +18,7 @@ robot.kitronikMoveMotor.start()
 
 ## Drive forward
 
-From ``||robot:Robot||``, add ``||robot:robot motor tank||`` under the start block. Click its **＋** and set the time to **1000 ms** (1 second).
+From ``||robot:Robot||``, add ``||robot:robot motor tank||`` under the start block. It starts at **100%**, which is flat out, so change both speeds to **50%**. Then click its **＋** and set the time to **1000 ms** (1 second).
 
 Then add ``||robot:robot motor stop||``.
 
@@ -39,6 +39,8 @@ Try changing the speed and the time, and watch how far the robot goes. Change **
 How far it travels depends on both: **distance = speed × time**. Faster for the same time goes further, and so does the same speed for longer.
 
 A negative speed drives backwards.
+
+Try **100%** too and see what happens. Fast is exciting, but it's harder to control, and a robot can run off the edge of a stage (or a desk!) before you can catch it.
 
 ```blocks
 robot.kitronikMoveMotor.start()
