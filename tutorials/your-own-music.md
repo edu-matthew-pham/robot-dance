@@ -73,11 +73,11 @@ radio.setGroup(1)
 
 Now the robot's part. Add ``||radio:on radio received receivedString||`` and check for "start", like in the Conductor tutorial.
 
-Give each phrase **8 counts** of moves. When a phrase repeats, repeat its moves, so the audience can see the music's pattern.
+Give each phrase **8 counts** of moves, and let the **music** choose them. Listen to where each phrase goes:
 
-- **A**: glide 4 + jazz hands 4
-- **B**: pivot 4 + shimmy 4
-- **C**: step touch 4 + kick 4
+- **A** climbs up, reaching its top on "little star": glide forward 4 as it climbs, then **jazz hands** 4 to sparkle like a star.
+- **B** steps back down to where it started: a gentle **step touch** 4 while it wonders, then a **bow** 4 as it lands.
+- **C** starts high and floats down ("up above the world so high"): a **pivot** 4 and a light **bounce** 4.
 
 Start with **A B C** and test it before you add the rest.
 
@@ -95,10 +95,10 @@ radio.onReceivedString(function (receivedString) {
     if (receivedString == "start") {
         dance.glide(DanceGlide.Walk, 4)
         dance.pose(DancePose.JazzHands, 4)
-        dance.spin(DanceSpin.Pivot, DanceDirection.Left, 4)
-        dance.wiggle(DanceWiggle.Shimmy, 4)
         dance.rock(DanceRock.StepTouch, 4)
-        dance.rock(DanceRock.Kick, 4)
+        dance.pose(DancePose.Bow, 4)
+        dance.spin(DanceSpin.Pivot, DanceDirection.Left, 4)
+        dance.rock(DanceRock.Bounce, 4)
     }
 })
 robot.kitronikMoveMotor.start()
@@ -113,11 +113,45 @@ Press **A** on the conductor. Each phrase of music should start a new pair of mo
 
 If a move runs over, everything after it is late. Give spins enough counts, or use a shorter move.
 
-When A B C works, add the moves for **C A B** to finish the song.
+When A B C works, finish the song: **C A B**. The second C pivots the **other way**, so the two halves mirror each other and the robot ends up facing the front again. When a phrase repeats, its moves repeat, so the audience can hear and see the pattern.
+
+```blocks
+input.onButtonPressed(Button.A, function () {
+    radio.sendString("start")
+    music.play(music.stringPlayable("C C G G A A G - ", 120), music.PlaybackMode.UntilDone)
+    music.play(music.stringPlayable("F F E E D D C - ", 120), music.PlaybackMode.UntilDone)
+    music.play(music.stringPlayable("G G F F E E D - ", 120), music.PlaybackMode.UntilDone)
+    music.play(music.stringPlayable("G G F F E E D - ", 120), music.PlaybackMode.UntilDone)
+    music.play(music.stringPlayable("C C G G A A G - ", 120), music.PlaybackMode.UntilDone)
+    music.play(music.stringPlayable("F F E E D D C - ", 120), music.PlaybackMode.UntilDone)
+})
+radio.onReceivedString(function (receivedString) {
+    if (receivedString == "start") {
+        dance.glide(DanceGlide.Walk, 4)
+        dance.pose(DancePose.JazzHands, 4)
+        dance.rock(DanceRock.StepTouch, 4)
+        dance.pose(DancePose.Bow, 4)
+        dance.spin(DanceSpin.Pivot, DanceDirection.Left, 4)
+        dance.rock(DanceRock.Bounce, 4)
+        dance.spin(DanceSpin.Pivot, DanceDirection.Right, 4)
+        dance.rock(DanceRock.Bounce, 4)
+        dance.glide(DanceGlide.Walk, 4)
+        dance.pose(DancePose.JazzHands, 4)
+        dance.rock(DanceRock.StepTouch, 4)
+        dance.pose(DancePose.Bow, 4)
+    }
+})
+robot.kitronikMoveMotor.start()
+dance.setTempo(120)
+dance.setFullTurnTime(1300)
+radio.setGroup(1)
+```
 
 ## Your turn
 
 Change the notes to make **your own tune**. Keep each melody to 8 notes, and plan which phrases repeat.
+
+Then choose moves that fit what each phrase does: up or down, calm or busy, new or repeated. You should be able to say *why* each move fits.
 
 Repeated phrases are useful: the audience recognises them, and you only design the moves once.
 
