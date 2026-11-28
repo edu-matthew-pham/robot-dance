@@ -74,6 +74,8 @@ Now add the same dance with Dance blocks: ``||dance:glide||``, ``||dance:spin||`
 
 Each move lasts a number of **counts** (beats). No ms, no maths.
 
+The blocks start at **4** counts. Change each one to **2**, to match the dance you timed by hand: 2-beat glides and a 2-beat spin.
+
 The spin uses your full-turn time, so a **pivot** (half turn) turns the right amount. If it has more counts than it needs, it holds still for the rest, just like your pause.
 
 You might see the arms move too. Each Dance move has its own arm style built in. You'll learn to change it in the next tutorial.
