@@ -78,6 +78,8 @@ How long does your robot take to spin all the way round, back to facing the way 
 
 Keep the speed at **60%** and change only the time. Too little turn? Add time. Too far? Take some away.
 
+The time box offers a list (500, 1000, 2000 ms…), but you can also click it and **type any number**, like 1300.
+
 The robot can't feel how far it has turned. It just spins for the time you give it, so the time **is** the turn.
 
 ```blocks
