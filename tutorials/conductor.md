@@ -104,9 +104,7 @@ Have a go first, help's here if you need it.
 
 **Stuck?** It's the start cue again with a different word. You built it in *The conductor's cue* and *The robot's part*.
 
-#### ~ tutorialhint
-
-Add ``||input:on button B pressed||`` with ``||radio:radio send string "pose"||``. In ``||radio:on radio received||``, add an **else if** that checks for "pose".
+**Still stuck?** Add ``||input:on button B pressed||`` with ``||radio:radio send string "pose"||``. In ``||radio:on radio received||``, add an **else if** that checks for "pose".
 
 ```blocks
 input.onButtonPressed(Button.A, function () {

@@ -126,9 +126,7 @@ Have a go first, help's here if you need it.
 
 **Stuck?** Repeated phrases repeat their moves, so copy them with **Duplicate**, like the melodies in *The whole song*.
 
-#### ~ tutorialhint
-
-After the first C's moves, add C again with the pivot turned **right**, then A's two moves, then B's two moves.
+**Still stuck?** After the first C's moves, add C again with the pivot turned **right**, then A's two moves, then B's two moves.
 
 ```blocks
 input.onButtonPressed(Button.A, function () {

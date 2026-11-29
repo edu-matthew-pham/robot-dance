@@ -30,9 +30,7 @@ Have a go first, help's here if you need it.
 - **Your own move**: a function, as in tutorial 5, *Your own move*. Give it a ``||dance:move name||`` so the beat bar shows it.
 - **Arms or lights** and a **pose**: the **Dance** blocks, tutorial 5.
 
-#### ~ tutorialhint
-
-Start with ``||radio:on radio received||`` and **if** receivedString = "start". Inside it, put moves whose counts add up to 16, ending with a pose. Your own move goes in like any other block.
+**Still stuck?** Start with ``||radio:on radio received||`` and **if** receivedString = "start". Inside it, put moves whose counts add up to 16, ending with a pose. Your own move goes in like any other block.
 
 ```template
 input.onButtonPressed(Button.A, function () {
