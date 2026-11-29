@@ -21,6 +21,19 @@ Goals, in any order:
 
 Check with the beat bar under the stage: each move's name and count shows as it runs.
 
+Have a go first, help's here if you need it.
+
+**Stuck?** Where you've done each one before:
+
+- Start on **A**: the cue in tutorial 3, *The robot's part*.
+- **16 counts**: add up the counts on your moves, like 4 + 4 + 4 + 4 in tutorial 4, *Moves for each phrase*.
+- **Your own move**: a function, as in tutorial 5, *Your own move*. Give it a ``||dance:move name||`` so the beat bar shows it.
+- **Arms or lights** and a **pose**: the **Dance** blocks, tutorial 5.
+
+#### ~ tutorialhint
+
+Start with ``||radio:on radio received||`` and **if** receivedString = "start". Inside it, put moves whose counts add up to 16, ending with a pose. Your own move goes in like any other block.
+
 ```template
 input.onButtonPressed(Button.A, function () {
     radio.sendString("start")
@@ -63,6 +76,12 @@ radio.setGroup(1)
 ## Check on the real robot
 
 Download it to your robot and your conductor, with your own group number. Does it still fit 16 counts on the floor? Tune spins and speeds until it looks right. Close enough is good enough.
+
+## How did you go?
+
+Count the goals you reached **on your own**, before opening the hint. Write it down, for example "5 of 6 on your own".
+
+Any you needed help with are worth practising in your own routine.
 
 ## Well done
 

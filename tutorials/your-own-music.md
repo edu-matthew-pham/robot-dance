@@ -122,6 +122,14 @@ If a move runs over, everything after it is late. Give spins enough counts, or u
 
 The beat bar shows when it works: every phrase on time, nothing running over.
 
+Have a go first, help's here if you need it.
+
+**Stuck?** Repeated phrases repeat their moves, so copy them with **Duplicate**, like the melodies in *The whole song*.
+
+#### ~ tutorialhint
+
+After the first C's moves, add C again with the pivot turned **right**, then A's two moves, then B's two moves.
+
 ```blocks
 input.onButtonPressed(Button.A, function () {
     radio.sendString("start")

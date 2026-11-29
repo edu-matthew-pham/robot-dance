@@ -100,6 +100,14 @@ From here, some steps are **on your own**. The hint is still there if you need i
 
 Now you can start the dance, and call a pose at the moment you choose. Later you could use cues to start each section of your routine.
 
+Have a go first, help's here if you need it.
+
+**Stuck?** It's the start cue again with a different word. You built it in *The conductor's cue* and *The robot's part*.
+
+#### ~ tutorialhint
+
+Add ``||input:on button B pressed||`` with ``||radio:radio send string "pose"||``. In ``||radio:on radio received||``, add an **else if** that checks for "pose".
+
 ```blocks
 input.onButtonPressed(Button.A, function () {
     radio.sendString("start")

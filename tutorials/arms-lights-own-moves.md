@@ -139,6 +139,14 @@ function victoryGlide () {
 
 Your functions are moves you can reuse as many times as you like.
 
+Have a go first, help's here if you need it.
+
+**Stuck?** Your function is a block under **Functions**: drag ``||functions:call||`` in like any other move. You did it in *Inside a ready-made move*.
+
+#### ~ tutorialhint
+
+Call your own move, then a ready-made one, then your own move again. Check the counts add up to at least 8.
+
 ```blocks
 function myWalk () {
     for (let index = 0; index < 2; index++) {
