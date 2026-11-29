@@ -10,7 +10,7 @@ The hint shows one example if you're stuck, but try without it first. If you can
 
 The conductor's cue and a two-phrase tune are ready. Make the robot dance to them.
 
-Tick these off in any order:
+Goals, in any order:
 
 - [ ] The robot starts when the conductor presses **A**.
 - [ ] The dance lasts **16 counts**: one 8-count phrase for each melody.
