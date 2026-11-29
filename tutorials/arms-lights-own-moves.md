@@ -177,7 +177,7 @@ If an arm moves the wrong way, try the other angle (swap **90** for **-90**) and
 
 You can style moves with arms and lights, and build your own moves from simple blocks.
 
-Next you'll take a move from a real dance and work out how to turn it into a robot move.
+Next: your first routine, on your own.
 
 ```package
 robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0
