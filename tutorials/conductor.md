@@ -92,9 +92,11 @@ Under each micro:bit you can see its role. The conductor never appears on the st
 
 Try **100**, then **140**. Both slow down or speed up together.
 
-## More cues
+## On your own: more cues
 
-A conductor can cue more than the start. Add ``||input:on button B pressed||`` that sends "pose", and make the robot do a pose when it hears it.
+From here, some steps are **on your own**. The hint is still there if you need it, but try without it first. If you can build it yourself, you're ready for your own routine.
+
+**Goal:** button B sends "pose", and the robot freezes when it hears it. It's the same pattern as the start cue.
 
 Now you can start the dance, and call a pose at the moment you choose. Later you could use cues to start each section of your routine.
 

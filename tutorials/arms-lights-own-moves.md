@@ -133,9 +133,11 @@ function victoryGlide () {
 }
 ```
 
-## Put it in a dance
+## On your own: put it in a dance
 
-Use your own moves alongside the ready-made ones. Your functions are moves you can reuse as many times as you like.
+**Goal:** a short dance, at least 8 counts, that mixes your own moves with ready-made ones. Try it without the hint first; the hint shows one example.
+
+Your functions are moves you can reuse as many times as you like.
 
 ```blocks
 function myWalk () {

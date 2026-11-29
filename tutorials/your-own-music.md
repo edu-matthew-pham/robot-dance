@@ -113,7 +113,14 @@ Press **A** on the conductor. Each phrase of music should start a new pair of mo
 
 If a move runs over, everything after it is late. Give spins enough counts, or use a shorter move.
 
-When A B C works, finish the song: **C A B**. The second C pivots the **other way**, so the two halves mirror each other and the robot ends up facing the front again. When a phrase repeats, its moves repeat, so the audience can hear and see the pattern.
+## On your own: finish the song
+
+**Goal:** dance the whole song, **A B C C A B**. Try it without the hint first.
+
+- When a phrase repeats, its moves repeat, so the audience can hear and see the pattern.
+- The second C pivots the **other way**, so the two halves mirror each other and the robot ends up facing the front again.
+
+The beat bar shows when it works: every phrase on time, nothing running over.
 
 ```blocks
 input.onButtonPressed(Button.A, function () {
