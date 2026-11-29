@@ -123,9 +123,9 @@ radio.setGroup(1)
 
 ## On real micro:bits
 
-Download the same program to **both** micro:bits: the one in your robot, and the conductor in your hand. Press A on the conductor.
+Download the same program to the conductor and to every robot it should start: just yours, or every robot in your crew. Press A on the conductor.
 
-Pick your own **group number** (ask your teacher), so other teams' conductors don't start your robot. Both of your micro:bits need the same number.
+Change ``||radio:radio set group||`` to your own **group number** (ask your teacher). Every micro:bit that should hear this conductor uses the same number; anyone else uses a different one, so their conductor can't start your robots.
 
 ## Louder music (optional)
 
