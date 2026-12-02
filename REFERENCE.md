@@ -47,13 +47,14 @@ All moves last their counts (minimum 1) and stop the motors at the end, **except
 
 **Optional speed (＋)** on glide and box replaces the style's speed (walk 40, run 80, entrance 35, square/half box 40, big box 50). Clamped to 5–100. Lower speed = less distance in the same counts.
 
-### Spins, timing and running over
+### Spins, timing and turns cut short
 
 - A spin turns for `turns × full-turn time` at the spin speed, stops, then holds for whatever is left of its counts. It never speeds up to fit.
-- If the counts are shorter than the turn, the turn still finishes and the move **runs over**: the next move starts late. robotsim's beat bar shows "running over".
+- If the counts are shorter than the turn, **timing wins**: the turn stops when the counts run out, so the next move starts on the beat, and the robot ends up facing a different way. robotsim warns as the spin starts ("cut short") with the maths, and its **Turn maths** panel shows the counts each spin needs: `turn ms ÷ one count`, rounded up.
+- Why timing first: an overrun would make every later move late; while testing, the rest of the routine stays on the beat so it can still be checked. A finished routine has no turns cut short.
 - Changing tempo changes only the hold, never the turn. Students build this by hand in *Moves to the beat*.
 - At 120 bpm with a 1200 ms full turn: pivot needs 2 counts, full turn 3, twirl 5.
-- Box turns use the same time and speed but only get half of each side. If a quarter turn needs longer, that side runs over too.
+- Box turns use the same time and speed but only get half of each side. If a quarter turn needs longer, it is cut short too.
 
 ## Arms and lights
 
@@ -82,4 +83,4 @@ The first Dance move (or `2 counts`) turns off three robot "assists":
 
 ## Simulator only
 
-These send messages to robotsim and do nothing on a real micro:bit: a "move" message at the start of each move, a "beat" tick every count (timed by the micro:bit), and a "hold" message when a spin's turn ends.
+These send messages to robotsim and do nothing on a real micro:bit: a "move" message at the start of each move, a "beat" tick every count (timed by the micro:bit), "setup" (tempo and full-turn time) when either is set, "turn" (turns needed and counts given) as a spin or box starts, and "hold" when a spin's turn ends.

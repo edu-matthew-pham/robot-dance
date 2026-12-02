@@ -136,7 +136,9 @@ Change the tempo to **100**, then **160**, and watch.
 
 Just like your version by hand: the glides stretch or squeeze to fit the beat, the spin turns the same amount, and only the hold after it changes.
 
-If a spin is given too few counts, it finishes the turn anyway and runs over the beat. At 120 bpm a pivot needs about **2 counts**, a full turn **3**, and a twirl (two turns) **5**.
+Now try **200** again. By hand, your spin ran over and made everything late. The Dance blocks choose **timing** instead: when a spin doesn't have enough counts, they cut the turn short so the next move still starts on the beat. The turn comes out smaller, so the beat bar warns you.
+
+How many counts does a spin need? Open **Turn maths** under the stage. It does the sum with your own tempo and turn time, the same maths you did by hand: the turn's ms ÷ one count's ms, rounded **up**.
 
 ## Hold still
 

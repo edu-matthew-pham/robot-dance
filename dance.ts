@@ -108,6 +108,7 @@ namespace dance {
     export function setTempo(value: number) {
         bpm = Math.clamp(40, 200, value)
         music.setTempo(bpm)
+        showSetup()
     }
 
     /**
@@ -287,8 +288,9 @@ namespace dance {
 
     /**
      * Spins on the spot: pivot (half turn), full turn or twirl (two turns).
-     * Always spins at the same speed; extra counts become a hold. At 120 bpm a pivot
-     * needs about 2 counts, a full turn 3 and a twirl 5.
+     * Always spins at the same speed; extra counts become a hold. Too few counts:
+     * the turn is cut short so the next move stays on the beat (the simulator warns).
+     * At 120 bpm with a 1200 ms full turn, a pivot needs 2 counts, a full turn 3 and a twirl 5.
      * @param counts how many counts, eg: 4
      */
     //% blockId=dance_spin block="spin $style $direction for $counts counts"
@@ -298,6 +300,7 @@ namespace dance {
         start()
         showMove("spin " + ["pivot", "full turn", "twirl"][style] + (direction === DanceDirection.Left ? " left" : " right"), counts)
         const turns = style === DanceSpin.Pivot ? 0.5 : style === DanceSpin.FullTurn ? 1 : 2
+        showTurn(turns, Math.max(1, counts))
         if (style === DanceSpin.FullTurn) setArms(DanceArms.BothLevel)
         if (style === DanceSpin.Twirl) setArms(DanceArms.BothUp)
         turn(direction, turns, Math.max(1, counts) * count(), true)
@@ -322,6 +325,7 @@ namespace dance {
         const sides = style === DanceBox.HalfBox ? 1 : 4
         const side = Math.idiv(total, sides)
         const s = pick(speed, style === DanceBox.BigBox ? 50 : 40)
+        showTurn(0.25, Math.max(1, counts) / sides / 2)
         if (style === DanceBox.BigBox) setArms(DanceArms.BothUp)
         else if (style === DanceBox.HalfBox) setArms(direction === DanceDirection.Left ? DanceArms.LeftUp : DanceArms.RightUp)
         else setArms(DanceArms.BothDown)
@@ -462,6 +466,7 @@ namespace dance {
     export function setFullTurnTime(ms: number, speed?: number) {
         fullTurnMs = Math.max(200, ms)
         spinSpeed = speed === undefined || speed === null || speed <= 0 ? 60 : Math.clamp(20, 100, speed)
+        showSetup()
     }
 
     // --- helpers --------------------------------------------------------------
@@ -484,6 +489,24 @@ namespace dance {
     //% shim=TD_NOOP blockHidden=true
     export function showTurnDone() {
         control.simmessages.send("dance", Buffer.fromUTF8("{\"type\":\"hold\"}"), false)
+    }
+
+    /**
+     * Tells the simulator the tempo and full-turn time, for its turn maths.
+     * Does nothing on a real micro:bit.
+     */
+    //% shim=TD_NOOP blockHidden=true
+    export function showSetup() {
+        control.simmessages.send("dance", Buffer.fromUTF8(JSON.stringify({ type: "setup", bpm: bpm, fullTurnMs: fullTurnMs, spinSpeed: spinSpeed })), false)
+    }
+
+    /**
+     * Tells the simulator how long a turn needs and how many counts it has,
+     * so it can warn when a turn will be cut short. Does nothing on a real micro:bit.
+     */
+    //% shim=TD_NOOP blockHidden=true
+    export function showTurn(turns: number, counts: number) {
+        control.simmessages.send("dance", Buffer.fromUTF8(JSON.stringify({ type: "turn", turns: turns, counts: counts, bpm: bpm, fullTurnMs: fullTurnMs })), false)
     }
 
     let beatClock = false
@@ -521,20 +544,20 @@ namespace dance {
         robot.motorStop()
     }
 
-    // Turns on the spot by a number of turns within the given time. If the time
-    // is longer than the turn needs, the robot turns and then waits, so it stays on the beat.
     /**
      * Turns on the spot at the calibrated spin speed, so the amount is reliable.
-     * Extra time becomes a hold. Too little time: the turn still finishes and the
-     * move runs over its counts (no hidden speed-up, which made turns inaccurate).
+     * Extra time becomes a hold. Too little time: the turn is cut short when the
+     * time runs out, so the routine stays on the beat (no hidden speed-up, which
+     * made turns inaccurate). The simulator warns with the maths.
      */
     function turn(direction: DanceDirection, turns: number, ms: number, showHold?: boolean) {
         const needed = Math.round(turns * fullTurnMs)
+        const t = Math.min(needed, Math.round(ms))
         const s = direction === DanceDirection.Left ? -spinSpeed : spinSpeed
-        drive(s, -s, needed)
+        drive(s, -s, t)
         stop()
         if (showHold) showTurnDone()
-        if (ms > needed) basic.pause(ms - needed)
+        if (ms > t) basic.pause(ms - t)
     }
 
     function scaleColor(color: number, step: number, steps: number): number {

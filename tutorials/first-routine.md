@@ -14,7 +14,7 @@ Goals, in any order:
 
 - [ ] The robot starts when the conductor presses **A**.
 - [ ] The dance lasts **16 counts**: one 8-count phrase for each melody.
-- [ ] Nothing runs over: the beat bar never says "running over".
+- [ ] Every spin turns all the way: the beat bar never says "cut short". (**Turn maths** under the stage shows how many counts a spin needs.)
 - [ ] It uses at least **one move of your own** (a function).
 - [ ] It uses **arms or lights** at least once.
 - [ ] It ends in a **pose**.

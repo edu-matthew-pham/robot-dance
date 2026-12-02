@@ -111,7 +111,7 @@ radio.setGroup(1)
 
 Press **A** on the conductor. Each phrase of music should start a new pair of moves.
 
-If a move runs over, everything after it is late. Give spins enough counts, or use a shorter move.
+If the beat bar warns that a spin was **cut short**, give it more counts or use a smaller turn. **Turn maths** under the stage shows how many counts each spin needs.
 
 ## On your own: finish the song
 
@@ -120,7 +120,7 @@ If a move runs over, everything after it is late. Give spins enough counts, or u
 - When a phrase repeats, its moves repeat, so the audience can hear and see the pattern.
 - The second C pivots the **other way**, so the two halves mirror each other and the robot ends up facing the front again.
 
-The beat bar shows when it works: every phrase on time, nothing running over.
+The beat bar shows when it works: every phrase on time, no spin cut short.
 
 Have a go first, help's here if you need it.
 
