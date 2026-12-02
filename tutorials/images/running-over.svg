@@ -1,0 +1,12 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='520' height='160' viewBox='0 0 520 160'><rect width='100%' height='100%' fill='#fff'/><defs><pattern id='over' width='8' height='8' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='8' height='8' fill='#f08080'/><rect width='4' height='8' fill='#d62828'/></pattern></defs><text x='10' y='24' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111'>Too fast: the spin runs over</text><text x='10' y='44' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#555'>At 200 bpm, 2 beats is 600 ms but the turn needs 650. The next move starts late.</text><text x='10' y='92' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#333'>200 bpm</text>
+<text x='10' y='110' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#666'>1 beat = 300 ms</text>
+<rect x='120.0' y='70' width='66.0' height='14' fill='#e6007e'/>
+<text x='124.0' y='81' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#fff' font-weight='700'>beat 1</text>
+<rect x='186.0' y='70' width='66.0' height='14' fill='#f06aa8'/>
+<text x='190.0' y='81' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#fff' font-weight='700'>beat 2</text>
+<rect x='120' y='90' width='143.0' height='26' rx='3' fill='#1f7a99'/>
+<text x='126' y='108' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#fff' font-weight='700'>turn 650 ms</text>
+<rect x='252.0' y='90' width='11.0' height='26' fill='url(#over)'/>
+<text x='269.0' y='108' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#c1121f' font-weight='700'>runs over 50 ms</text>
+<line x1='252.0' y1='66' x2='252.0' y2='122' stroke='#333' stroke-dasharray='4 3'/>
+<text x='269.0' y='132' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#555'>2 beats end here</text></svg>

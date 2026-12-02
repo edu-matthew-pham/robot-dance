@@ -83,7 +83,11 @@ Change **bpm** to **120**, then **160**, and watch.
 
 At 120 bpm you should be back to your first version: 1000 ms glides and a 350 ms hold.
 
+![A 2-beat spin at 120, 100 and 160 bpm: the turn is always 650 ms, only the hold changes](https://raw.githubusercontent.com/edu-matthew-pham/robot-dance/main/tutorials/images/beat-timeline.png)
+
 Try a very fast tempo, like **200**. Now 2 beats is only 600 ms, but the spin needs 650. The hold can't be less than nothing, so the spin **runs over** and the next move starts late.
+
+![At 200 bpm, 2 beats is 600 ms but the turn needs 650 ms, so it runs over by 50 ms](https://raw.githubusercontent.com/edu-matthew-pham/robot-dance/main/tutorials/images/running-over.png)
 
 ## Set the tempo
 

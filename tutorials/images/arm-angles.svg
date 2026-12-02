@@ -1,0 +1,37 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='840' height='310' viewBox='0 0 840 310'><rect width='100%' height='100%' fill='#fff'/><defs><pattern id='over' width='8' height='8' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='8' height='8' fill='#f08080'/><rect width='4' height='8' fill='#d62828'/></pattern></defs><text x='140' y='26' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#111' text-anchor='middle'>both up (raise 90)</text>
+<rect x='100' y='140' width='80' height='60' rx='8' fill='#222'/>
+<rect x='86' y='175' width='14' height='30' rx='4' fill='#f2c200'/><rect x='180' y='175' width='14' height='30' rx='4' fill='#f2c200'/>
+<line x1='140' y1='140' x2='140' y2='100' stroke='#666' stroke-width='5'/>
+<line x1='78' y1='100' x2='202' y2='100' stroke='#666' stroke-width='5'/>
+<line x1='202' y1='100' x2='202.0' y2='52.0' stroke='#e6007e' stroke-width='9' stroke-linecap='round'/><line x1='78' y1='100' x2='78.0' y2='52.0' stroke='#e6007e' stroke-width='9' stroke-linecap='round'/>
+<circle cx='202' cy='100' r='6' fill='#333'/><circle cx='78' cy='100' r='6' fill='#333'/>
+<text x='210' y='232' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>left arm</text>
+<text x='210' y='248' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>raise 90</text>
+<text x='210' y='264' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f7a99' text-anchor='middle'>arm 0: 0°</text>
+<text x='70' y='232' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>right arm</text>
+<text x='70' y='248' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>raise 90</text>
+<text x='70' y='264' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f7a99' text-anchor='middle'>arm 1: 180°</text><text x='420' y='26' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#111' text-anchor='middle'>both level (raise 0)</text>
+<rect x='380' y='140' width='80' height='60' rx='8' fill='#222'/>
+<rect x='366' y='175' width='14' height='30' rx='4' fill='#f2c200'/><rect x='460' y='175' width='14' height='30' rx='4' fill='#f2c200'/>
+<line x1='420' y1='140' x2='420' y2='100' stroke='#666' stroke-width='5'/>
+<line x1='358' y1='100' x2='482' y2='100' stroke='#666' stroke-width='5'/>
+<line x1='482' y1='100' x2='530.0' y2='100.0' stroke='#e6007e' stroke-width='9' stroke-linecap='round'/><line x1='358' y1='100' x2='310.0' y2='100.0' stroke='#e6007e' stroke-width='9' stroke-linecap='round'/>
+<circle cx='482' cy='100' r='6' fill='#333'/><circle cx='358' cy='100' r='6' fill='#333'/>
+<text x='490' y='232' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>left arm</text>
+<text x='490' y='248' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>raise 0</text>
+<text x='490' y='264' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f7a99' text-anchor='middle'>arm 0: 90°</text>
+<text x='350' y='232' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>right arm</text>
+<text x='350' y='248' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>raise 0</text>
+<text x='350' y='264' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f7a99' text-anchor='middle'>arm 1: 90°</text><text x='700' y='26' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#111' text-anchor='middle'>both down (raise -90)</text>
+<rect x='660' y='140' width='80' height='60' rx='8' fill='#222'/>
+<rect x='646' y='175' width='14' height='30' rx='4' fill='#f2c200'/><rect x='740' y='175' width='14' height='30' rx='4' fill='#f2c200'/>
+<line x1='700' y1='140' x2='700' y2='100' stroke='#666' stroke-width='5'/>
+<line x1='638' y1='100' x2='762' y2='100' stroke='#666' stroke-width='5'/>
+<line x1='762' y1='100' x2='762.0' y2='148.0' stroke='#e6007e' stroke-width='9' stroke-linecap='round'/><line x1='638' y1='100' x2='638.0' y2='148.0' stroke='#e6007e' stroke-width='9' stroke-linecap='round'/>
+<circle cx='762' cy='100' r='6' fill='#333'/><circle cx='638' cy='100' r='6' fill='#333'/>
+<text x='770' y='232' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>left arm</text>
+<text x='770' y='248' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>raise -90</text>
+<text x='770' y='264' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f7a99' text-anchor='middle'>arm 0: 180°</text>
+<text x='630' y='232' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>right arm</text>
+<text x='630' y='248' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#333' text-anchor='middle'>raise -90</text>
+<text x='630' y='264' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#1f7a99' text-anchor='middle'>arm 1: 0°</text><text x='420' y='298' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#555' text-anchor='middle'>Facing the robot, as the audience sees it. Black: raise (Dance block). Blue: real servo angle (robot arm block).</text></svg>

@@ -51,6 +51,8 @@ Working out opposite numbers for every pose gets fiddly. The Dance block ``||dan
 
 Open **Robot data** under the stage to see the real servo angles it sends.
 
+![Facing the robot: raise 90, 0 and -90 for each arm, with the real servo angles for arm 0 and arm 1](https://raw.githubusercontent.com/edu-matthew-pham/robot-dance/main/tutorials/images/arm-angles.png)
+
 ```blocks
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
