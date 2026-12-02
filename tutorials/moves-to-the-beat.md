@@ -121,6 +121,8 @@ You might see the arms move too. Each Dance move has its own arm style built in.
 
 Under the stage, the **beat bar** counts 1, 2, 3, 4 and shows which move is running, so you can check each move lands on the beat.
 
+Watch the micro:bit too: each move shows an **icon** (a roller skate for glide, a diamond for spin), and the screen pulses on every beat, brightest on count 1. On the real robot, that's how you can tell which move it's doing. A cross means a spin was cut short. (If you'd rather use the LEDs for your own pictures, ``||dance:show move icons||`` can turn them off.)
+
 ```blocks
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)

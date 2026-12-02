@@ -75,7 +75,7 @@ Now **myWalk** is yours to change. Nothing is decided for you any more. Some ide
 
 Here's one: a **strut**, with arms out to the side on every step and a light flash on the second.
 
-Because this move is built from Robot blocks, the beat bar can't tell what it's called. Add ``||dance:move name||`` at the top so it shows your name.
+Because this move is built from Robot blocks, the beat bar can't tell what it's called. Add ``||dance:move name||`` at the top so it shows your name. Click its **＋** to pick the icon the micro:bit shows during your move.
 
 ```blocks
 function strut () {

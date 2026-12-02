@@ -131,7 +131,7 @@ namespace dance {
     //% group="Tempo" weight=85
     export function countsMs(counts: number): number {
         start()
-        showMove(ownMoveName, counts)
+        beginMove(ownMoveName, counts, ownIcon)
         return Math.round(counts * count())
     }
 
@@ -185,17 +185,24 @@ namespace dance {
     listenForRole()
 
     let ownMoveName = "your move"
+    let ownIcon = IconNames.Happy
 
     /**
-     * Names your own move so the simulator's beat bar can show it.
-     * Put it at the top of your move's function. Does nothing on a real robot.
+     * Names a move you built from Robot blocks, so the simulator's beat bar can show
+     * it. Click ＋ to pick the icon the micro:bit shows while it runs.
+     * Put it at the top of your move's function.
      * @param name the move's name, eg: "victory glide"
+     * @param icon optional: the icon shown on the micro:bit
      */
-    //% blockId=dance_move_name block="move name $name"
+    //% blockId=dance_move_name block="move name $name||icon $icon"
     //% name.defl="my move"
+    //% icon.fieldEditor="imagedropdown" icon.fieldOptions.columns="5"
+    //% icon.fieldOptions.width="380" icon.fieldOptions.maxRows=4
+    //% expandableArgumentMode="toggle"
     //% group="Tempo" weight=84
-    export function moveName(name: string) {
+    export function moveName(name: string, icon?: IconNames) {
         ownMoveName = name
+        ownIcon = icon === undefined || icon === null ? IconNames.Happy : icon
     }
 
     /**
@@ -206,7 +213,7 @@ namespace dance {
     //% counts.defl=1
     //% group="Tempo" weight=80
     export function rest(counts: number) {
-        showMove("rest", counts)
+        beginMove("rest", counts, IconNames.Asleep)
         basic.pause(counts * count())
     }
 
@@ -226,7 +233,7 @@ namespace dance {
     //% group="Moves" weight=100
     export function glide(style: DanceGlide, counts: number, speed?: number) {
         start()
-        showMove("glide " + ["walk", "run", "entrance"][style], counts)
+        beginMove("glide " + ["walk", "run", "entrance"][style], counts, IconNames.Rollerskate)
         const n = Math.max(1, Math.round(counts))
         if (style === DanceGlide.Run) {
             const s = pick(speed, 80)
@@ -258,7 +265,7 @@ namespace dance {
     //% group="Moves" weight=95
     export function rock(style: DanceRock, counts: number) {
         start()
-        showMove("rock " + ["step touch", "kick", "bounce"][style], counts)
+        beginMove("rock " + ["step touch", "kick", "bounce"][style], counts, IconNames.Duck)
         const n = Math.max(1, Math.round(counts))
         const c = count()
         for (let i = 0; i < n; i++) {
@@ -298,9 +305,10 @@ namespace dance {
     //% group="Moves" weight=90
     export function spin(style: DanceSpin, direction: DanceDirection, counts: number) {
         start()
-        showMove("spin " + ["pivot", "full turn", "twirl"][style] + (direction === DanceDirection.Left ? " left" : " right"), counts)
+        beginMove("spin " + ["pivot", "full turn", "twirl"][style] + (direction === DanceDirection.Left ? " left" : " right"), counts, IconNames.Diamond)
         const turns = style === DanceSpin.Pivot ? 0.5 : style === DanceSpin.FullTurn ? 1 : 2
         showTurn(turns, Math.max(1, counts))
+        if (Math.round(turns * fullTurnMs) > Math.max(1, counts) * count()) warnCut()
         if (style === DanceSpin.FullTurn) setArms(DanceArms.BothLevel)
         if (style === DanceSpin.Twirl) setArms(DanceArms.BothUp)
         turn(direction, turns, Math.max(1, counts) * count(), true)
@@ -320,12 +328,13 @@ namespace dance {
     //% group="Moves" weight=85
     export function box(style: DanceBox, direction: DanceDirection, counts: number, speed?: number) {
         start()
-        showMove("box " + ["square", "half box", "big box"][style], counts)
+        beginMove("box " + ["square", "half box", "big box"][style], counts, IconNames.Square)
         const total = Math.max(1, counts) * count()
         const sides = style === DanceBox.HalfBox ? 1 : 4
         const side = Math.idiv(total, sides)
         const s = pick(speed, style === DanceBox.BigBox ? 50 : 40)
         showTurn(0.25, Math.max(1, counts) / sides / 2)
+        if (Math.round(0.25 * fullTurnMs) > Math.idiv(Math.idiv(Math.max(1, counts) * count(), sides), 2)) warnCut()
         if (style === DanceBox.BigBox) setArms(DanceArms.BothUp)
         else if (style === DanceBox.HalfBox) setArms(direction === DanceDirection.Left ? DanceArms.LeftUp : DanceArms.RightUp)
         else setArms(DanceArms.BothDown)
@@ -345,7 +354,7 @@ namespace dance {
     //% group="Moves" weight=80
     export function wiggle(style: DanceWiggle, counts: number) {
         start()
-        showMove("wiggle " + ["shimmy", "shake", "groove"][style], counts)
+        beginMove("wiggle " + ["shimmy", "shake", "groove"][style], counts, IconNames.Snake)
         const c = count()
         const n = Math.max(1, Math.round(counts))
         // shimmy: quarter-count wiggles; shake: sharp eighth-count wiggles; groove: half-count sways
@@ -371,7 +380,7 @@ namespace dance {
     //% group="Moves" weight=75
     export function pose(style: DancePose, counts: number) {
         start()
-        showMove("pose " + ["freeze", "jazz hands", "bow"][style], counts)
+        beginMove("pose " + ["freeze", "jazz hands", "bow"][style], counts, IconNames.StickFigure)
         stop()
         const total = Math.max(1, counts) * count()
         if (style === DancePose.JazzHands) {
@@ -469,7 +478,78 @@ namespace dance {
         showSetup()
     }
 
+    let iconsOn = true
+
+    /**
+     * Shows an icon for each move on the micro:bit's LEDs, pulsing on the beat
+     * (brightest on count 1). A conductor shows the dancer's icons too, by radio.
+     * Turn it off to use the LEDs for your own pictures.
+     * @param on show icons, eg: true
+     */
+    //% blockId=dance_show_icons block="show move icons $on"
+    //% on.shadow=toggleOnOff on.defl=true
+    //% group="Setup" weight=80
+    export function showIcons(on: boolean) {
+        iconsOn = on
+        if (!on) {
+            basic.clearScreen()
+            led.setBrightness(255)
+        }
+    }
+
     // --- helpers --------------------------------------------------------------
+
+    const RADIO_MOVE = "dmove"
+    const ICON_CUT = -1
+
+    /** Starts a move: tells the simulator, and shows its icon here and on the conductor */
+    function beginMove(name: string, counts: number, icon: number) {
+        showMove(name, counts)
+        if (!iconsOn) return
+        showIcon(icon)
+        startPulse()
+        radio.sendValue(RADIO_MOVE, icon)
+    }
+
+    function showIcon(icon: number) {
+        if (icon === ICON_CUT) images.iconImage(IconNames.No).plotImage(0)
+        else images.iconImage(icon).plotImage(0)
+    }
+
+    let pulsing = false
+    /** Pulses the LEDs on every count, brightest on count 1 of each bar */
+    function startPulse() {
+        if (pulsing) return
+        pulsing = true
+        control.inBackground(() => {
+            let n = 0
+            while (true) {
+                if (iconsOn) {
+                    led.setBrightness(n % 4 === 0 ? 255 : 120)
+                    basic.pause(Math.min(120, count() / 3))
+                    led.setBrightness(30)
+                    basic.pause(Math.max(0, count() - Math.min(120, count() / 3)))
+                } else basic.pause(count())
+                n++
+            }
+        })
+    }
+
+    /** Shows the warning icon when a turn will be cut short (here and on the conductor) */
+    function warnCut() {
+        if (!iconsOn) return
+        showIcon(ICON_CUT)
+        radio.sendValue(RADIO_MOVE, ICON_CUT)
+    }
+
+    // A conductor (a micro:bit that isn't dancing) shows the dancer's icons.
+    // A student's own "on radio received value" replaces this; their "start"
+    // string handler is untouched.
+    radio.onReceivedValue(function (name: string, value: number) {
+        if (name !== RADIO_MOVE || ready || !iconsOn) return
+        showIcon(value)
+        startPulse()
+    })
 
     /**
      * Tells the simulator which move is starting, for its beat display.

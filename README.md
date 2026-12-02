@@ -9,6 +9,7 @@ Try it in the simulator: https://robotsim.learningwaypoints.com
 ## Blocks
 
 **Setup** (in `on start`)
+- `show move icons on/off`: an icon per move on the micro:bit, pulsing on the beat (on by default; the conductor shows them too, by radio)
 - `set tempo to 120 bpm` (also sets the tempo for built-in songs, so music beats and dance counts match; a melody you write keeps its own tempo)
 - `one full turn takes 1200 ms`, so spins and boxes turn the right amount on your robot. Click ＋ to set the spin speed you timed it at (default 60%), e.g. a higher speed on carpet. The time only holds at that speed.
 

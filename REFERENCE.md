@@ -13,6 +13,7 @@ Every Dance block is built from the [robot extension's](https://github.com/edu-m
 |---|---|---|---|
 | `set tempo to 120 bpm` | Sets the length of a count, and calls `music.setTempo` so built-in songs match | 120 | Clamped to 40–200. A melody you write in the melody editor carries its own tempo and is **not** changed |
 | `one full turn takes 1200 ms` ＋ `at spin speed 60 %` | Tells spins and boxes how long a full turn takes, and at what motor speed | 1200 ms, 60% | Minimum 200 ms; speed 20–100. The time only holds at the speed you timed it at. On carpet, time at a higher speed and set both |
+| `show move icons on` | Shows each move's icon on the micro:bit LEDs, pulsing on the beat; a conductor shows the dancer's icons by radio | on | Off: clears the screen, so the LEDs are free for your own pictures |
 
 ## Tempo
 
@@ -71,8 +72,27 @@ All moves last their counts (minimum 1) and stop the motors at the end, **except
 
 The first Dance move (or `2 counts`) turns off three robot "assists":
 - **Speed smoothing**: motors jump straight to their speed instead of easing in. This is why Dance moves start and stop more sharply than Robot blocks, and why a turn timed with Robot blocks may need a small tweak.
-- **Sensor and motor display**: the micro:bit's LEDs stay free for students' own pictures.
+- **Sensor and motor display**: the robot extension stops drawing on the LEDs, so they're free for move icons or students' own pictures.
 - **Line following**: never slows the robot near a line.
+
+## Move icons
+
+When icons are on (the default), each move shows a built-in MakeCode icon on the micro:bit's LEDs as it starts, drawn without MakeCode's usual pause so timing isn't affected:
+
+| Move | Icon |
+|---|---|
+| glide | roller skate |
+| rock | duck |
+| spin | diamond |
+| box | square |
+| wiggle | snake |
+| pose | stick figure |
+| rest | asleep |
+| your own (Robot blocks) | the icon picked on `move name` (＋), or happy |
+| turn cut short | cross (no) |
+
+- **Beat pulse:** from the first move, the LEDs pulse on every count: full brightness on count 1 of each bar of 4, softer on 2–4, dim in between.
+- **Conductor:** each move's icon is also sent by radio (`radio send value "dmove" = icon`). A micro:bit that isn't dancing (the conductor) shows it and pulses at its own tempo. The extension listens with `on radio received value`; a student's own block of that kind replaces it (their "start" text handler is untouched). In a crew sharing one group, a conductor would show whichever dancer sent last.
 
 ## Crew
 
