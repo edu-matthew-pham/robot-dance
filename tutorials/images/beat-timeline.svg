@@ -1,0 +1,31 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='520' height='270' viewBox='0 0 520 270'><rect width='100%' height='100%' fill='#fff'/><defs><pattern id='over' width='8' height='8' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'><rect width='8' height='8' fill='#f08080'/><rect width='4' height='8' fill='#d62828'/></pattern></defs><text x='10' y='24' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111'>A 2-beat spin at three tempos</text><text x='10' y='44' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#555'>The turn is always 650 ms. Only the hold changes, so the move still fills 2 beats.</text><text x='10' y='92' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#333'>120 bpm</text>
+<text x='10' y='110' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#666'>1 beat = 500 ms</text>
+<rect x='120.0' y='70' width='110.0' height='14' fill='#e6007e'/>
+<text x='124.0' y='81' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#fff' font-weight='700'>beat 1</text>
+<rect x='230.0' y='70' width='110.0' height='14' fill='#f06aa8'/>
+<text x='234.0' y='81' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#fff' font-weight='700'>beat 2</text>
+<rect x='120' y='90' width='143.0' height='26' rx='3' fill='#1f7a99'/>
+<text x='126' y='108' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#fff' font-weight='700'>turn 650 ms</text>
+<rect x='263.0' y='90' width='77.0' height='26' rx='3' fill='#a9d6e5'/>
+<text x='348.0' y='108' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#234'>hold 350 ms</text>
+<line x1='340.0' y1='66' x2='340.0' y2='122' stroke='#333' stroke-dasharray='4 3'/><text x='10' y='162' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#333'>100 bpm</text>
+<text x='10' y='180' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#666'>1 beat = 600 ms</text>
+<rect x='120.0' y='140' width='132.0' height='14' fill='#e6007e'/>
+<text x='124.0' y='151' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#fff' font-weight='700'>beat 1</text>
+<rect x='252.0' y='140' width='132.0' height='14' fill='#f06aa8'/>
+<text x='256.0' y='151' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#fff' font-weight='700'>beat 2</text>
+<rect x='120' y='160' width='143.0' height='26' rx='3' fill='#1f7a99'/>
+<text x='126' y='178' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#fff' font-weight='700'>turn 650 ms</text>
+<rect x='263.0' y='160' width='121.0' height='26' rx='3' fill='#a9d6e5'/>
+<text x='269.0' y='178' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#234'>hold 550 ms</text>
+<line x1='384.0' y1='136' x2='384.0' y2='192' stroke='#333' stroke-dasharray='4 3'/><text x='10' y='232' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#333'>160 bpm</text>
+<text x='10' y='250' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#666'>1 beat = 375 ms</text>
+<rect x='120.0' y='210' width='82.5' height='14' fill='#e6007e'/>
+<text x='124.0' y='221' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#fff' font-weight='700'>beat 1</text>
+<rect x='202.5' y='210' width='82.5' height='14' fill='#f06aa8'/>
+<text x='206.5' y='221' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#fff' font-weight='700'>beat 2</text>
+<rect x='120' y='230' width='143.0' height='26' rx='3' fill='#1f7a99'/>
+<text x='126' y='248' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#fff' font-weight='700'>turn 650 ms</text>
+<rect x='263.0' y='230' width='22.0' height='26' rx='3' fill='#a9d6e5'/>
+<text x='293.0' y='248' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#234'>hold 100 ms</text>
+<line x1='285.0' y1='206' x2='285.0' y2='262' stroke='#333' stroke-dasharray='4 3'/></svg>

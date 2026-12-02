@@ -4,7 +4,7 @@
 
 Dancers don't move to seconds. They move to the **beat** of the music.
 
-In this tutorial you'll time your robot's moves to a beat, and then meet the **Dance** blocks, which do the beat maths for you.
+In this tutorial you'll time your robot's moves to a beat, first by hand, and then meet the **Dance** blocks, which do the same maths for you.
 
 ## Your moves from last time
 
@@ -48,17 +48,56 @@ robot.motorStop()
 
 ## What if the song changes?
 
-Suppose your song is slower, **100 bpm**. Now one beat is 60000 ÷ 100 = **600 ms**.
+Suppose your song is slower, **100 bpm**. Now one beat is 60000 ÷ 100 = **600 ms**, so 2 beats is 1200 ms.
 
-To keep every move on the beat you'd have to work out and change **every** time in your code. Easy to get wrong, and slow for a long dance.
+Instead of working out every time again, let the code do it. In ``||variables:Variables||``, make a variable called **bpm** and one called **beat**. At the top of ``||basic:on start||``:
 
-That's the job the **Dance** blocks do for you.
+- set **bpm** to **100**
+- set **beat** to **60000 ÷ bpm** (the ÷ block is in ``||math:Math||``)
+
+Now use **beat** in the times:
+
+- each glide: **2 × beat**
+- the spin: leave it at **650**. The turn is about your robot, not the music.
+- the pause: **2 × beat − 650**, the time that's left of the 2 beats
+
+```blocks
+let bpm = 100
+let beat = 60000 / bpm
+robot.kitronikMoveMotor.start()
+robot.motorTank(50, 50, 2 * beat)
+robot.motorTank(60, -60, 650)
+robot.motorStop()
+basic.pause(2 * beat - 650)
+robot.motorTank(50, 50, 2 * beat)
+robot.motorStop()
+```
+
+## Change the tempo by hand
+
+Change **bpm** to **120**, then **160**, and watch.
+
+- The glides get shorter or longer to fit the beat.
+- The spin turns the **same amount** every time.
+- Only the **hold** after the spin changes, so the move still lasts 2 beats.
+
+At 120 bpm you should be back to your first version: 1000 ms glides and a 350 ms hold.
+
+![A 2-beat spin at 120, 100 and 160 bpm: the turn is always 650 ms, only the hold changes](https://raw.githubusercontent.com/edu-matthew-pham/robot-dance/main/tutorials/images/beat-timeline.png)
+
+Try a very fast tempo, like **200**. Now 2 beats is only 600 ms, but the spin needs 650. The hold can't be less than nothing, so the spin **runs over** and the next move starts late.
+
+![At 200 bpm, 2 beats is 600 ms but the turn needs 650 ms, so it runs over by 50 ms](https://raw.githubusercontent.com/edu-matthew-pham/robot-dance/main/tutorials/images/running-over.png)
 
 ## Set the tempo
 
-Remove the moves (keep the start block). From ``||dance:Dance||``, add ``||dance:set tempo to 120 bpm||``.
+Changing one number kept the whole dance on the beat. The **Dance** blocks do exactly this for every move.
 
-Then open **Dance › more** and add ``||dance:one full turn takes 1200 ms||``. Type in **your** full-turn time from the last tutorial (double your half turn, e.g. 1300).
+They're an **extension**: extra blocks that someone wrote using the same Robot blocks you've been using. Inside, ``||dance:set tempo||`` is your **bpm**, and each move's counts work like your **2 × beat**. Nothing magic, just the maths you did, done for you.
+
+Remove everything except the start block. From ``||dance:Dance||``, add ``||dance:set tempo to 120 bpm||``.
+
+Then add ``||dance:one full turn takes 1200 ms||`` from the same place. Type in **your** full-turn time from the last tutorial (double your half turn, e.g. 1300). If you timed it at a different speed on carpet, click **＋** on the block and set that speed too.
 
 These two numbers are all the Dance blocks need: how fast the music is, and how your robot turns.
 
@@ -82,6 +121,8 @@ You might see the arms move too. Each Dance move has its own arm style built in.
 
 Under the stage, the **beat bar** counts 1, 2, 3, 4 and shows which move is running, so you can check each move lands on the beat.
 
+Watch the micro:bit too: each move shows an **icon** (a roller skate for glide, a diamond for spin), and the screen pulses on every beat, brightest on count 1. On the real robot, that's how you can tell which move it's doing. A cross means a spin was cut short. (If you'd rather use the LEDs for your own pictures, ``||dance:show move icons||`` can turn them off.)
+
 ```blocks
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
@@ -95,9 +136,11 @@ dance.glide(DanceGlide.Walk, 2)
 
 Change the tempo to **100**, then **160**, and watch.
 
-The glides stretch or squeeze to fit the beat. The spin still turns the same amount, because a turn depends on your robot, not the music. Only the hold after it changes.
+Just like your version by hand: the glides stretch or squeeze to fit the beat, the spin turns the same amount, and only the hold after it changes.
 
-If a spin is given too few counts, it finishes the turn anyway and runs over the beat. At 120 bpm a pivot needs about **2 counts**, a full turn **3**, and a twirl (two turns) **5**.
+Now try **200** again. By hand, your spin ran over and made everything late. The Dance blocks choose **timing** instead: when a spin doesn't have enough counts, they cut the turn short so the next move still starts on the beat. The turn comes out smaller, so the beat bar warns you.
+
+How many counts does a spin need? Open **Turn maths** under the stage. It does the sum with your own tempo and turn time, the same maths you did by hand: the turn's ms ÷ one count's ms, rounded **up**.
 
 ## Hold still
 
@@ -127,5 +170,5 @@ You can time moves to a beat by hand, and you know why the Dance blocks help: ch
 Next you'll start your robot on a cue from a conductor, with music.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.3.3
+robot-dance=github:edu-matthew-pham/robot-dance#v0.6.0
 ```

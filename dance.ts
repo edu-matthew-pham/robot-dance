@@ -85,14 +85,14 @@ enum DanceArms {
  * Dance moves timed to the beat
  */
 //% weight=90 color="#e6007e" icon="" block="Dance"
-//% groups='["Tempo", "Moves", "Arms and lights", "Crew", "Tuning"]'
+//% groups='["Setup", "Tempo", "Moves", "Arms and lights", "Crew"]'
 namespace dance {
     let bpm = 120
     let lightColor = 0xff00ff
-    let fullTurnMs = 1200 // time for one full turn at SPIN_SPEED; tune for your robot
+    let fullTurnMs = 1200 // time for one full turn at spinSpeed; tune for your robot
+    let spinSpeed = 60 // motor speed (percent) for spins and box turns
     let ready = false
 
-    const SPIN_SPEED = 60
     // arm angles for "up", "level" and "down" (how far each arm is raised)
     const UP = 60
     const DOWN = -60
@@ -104,10 +104,11 @@ namespace dance {
      */
     //% blockId=dance_set_tempo block="set tempo to $value bpm"
     //% value.min=40 value.max=200 value.defl=120
-    //% group="Tempo" weight=100
+    //% group="Setup" weight=100
     export function setTempo(value: number) {
         bpm = Math.clamp(40, 200, value)
         music.setTempo(bpm)
+        showSetup()
     }
 
     /**
@@ -130,7 +131,7 @@ namespace dance {
     //% group="Tempo" weight=85
     export function countsMs(counts: number): number {
         start()
-        showMove(ownMoveName, counts)
+        beginMove(ownMoveName, counts, ownIcon)
         return Math.round(counts * count())
     }
 
@@ -184,17 +185,24 @@ namespace dance {
     listenForRole()
 
     let ownMoveName = "your move"
+    let ownIcon = IconNames.Happy
 
     /**
-     * Names your own move so the simulator's beat bar can show it.
-     * Put it at the top of your move's function. Does nothing on a real robot.
+     * Names a move you built from Robot blocks, so the simulator's beat bar can show
+     * it. Click ＋ to pick the icon the micro:bit shows while it runs.
+     * Put it at the top of your move's function.
      * @param name the move's name, eg: "victory glide"
+     * @param icon optional: the icon shown on the micro:bit
      */
-    //% blockId=dance_move_name block="move name $name"
+    //% blockId=dance_move_name block="move name $name||icon $icon"
     //% name.defl="my move"
+    //% icon.fieldEditor="imagedropdown" icon.fieldOptions.columns="5"
+    //% icon.fieldOptions.width="380" icon.fieldOptions.maxRows=4
+    //% expandableArgumentMode="toggle"
     //% group="Tempo" weight=84
-    export function moveName(name: string) {
+    export function moveName(name: string, icon?: IconNames) {
         ownMoveName = name
+        ownIcon = icon === undefined || icon === null ? IconNames.Happy : icon
     }
 
     /**
@@ -205,7 +213,7 @@ namespace dance {
     //% counts.defl=1
     //% group="Tempo" weight=80
     export function rest(counts: number) {
-        showMove("rest", counts)
+        beginMove("rest", counts, IconNames.Asleep)
         basic.pause(counts * count())
     }
 
@@ -225,7 +233,7 @@ namespace dance {
     //% group="Moves" weight=100
     export function glide(style: DanceGlide, counts: number, speed?: number) {
         start()
-        showMove("glide " + ["walk", "run", "entrance"][style], counts)
+        beginMove("glide " + ["walk", "run", "entrance"][style], counts, IconNames.Rollerskate)
         const n = Math.max(1, Math.round(counts))
         if (style === DanceGlide.Run) {
             const s = pick(speed, 80)
@@ -257,7 +265,7 @@ namespace dance {
     //% group="Moves" weight=95
     export function rock(style: DanceRock, counts: number) {
         start()
-        showMove("rock " + ["step touch", "kick", "bounce"][style], counts)
+        beginMove("rock " + ["step touch", "kick", "bounce"][style], counts, IconNames.Duck)
         const n = Math.max(1, Math.round(counts))
         const c = count()
         for (let i = 0; i < n; i++) {
@@ -287,8 +295,9 @@ namespace dance {
 
     /**
      * Spins on the spot: pivot (half turn), full turn or twirl (two turns).
-     * Always spins at the same speed; extra counts become a hold. At 120 bpm a pivot
-     * needs about 2 counts, a full turn 3 and a twirl 5.
+     * Always spins at the same speed; extra counts become a hold. Too few counts:
+     * the turn is cut short so the next move stays on the beat (the simulator warns).
+     * At 120 bpm with a 1200 ms full turn, a pivot needs 2 counts, a full turn 3 and a twirl 5.
      * @param counts how many counts, eg: 4
      */
     //% blockId=dance_spin block="spin $style $direction for $counts counts"
@@ -296,11 +305,13 @@ namespace dance {
     //% group="Moves" weight=90
     export function spin(style: DanceSpin, direction: DanceDirection, counts: number) {
         start()
-        showMove("spin " + ["pivot", "full turn", "twirl"][style] + (direction === DanceDirection.Left ? " left" : " right"), counts)
+        beginMove("spin " + ["pivot", "full turn", "twirl"][style] + (direction === DanceDirection.Left ? " left" : " right"), counts, IconNames.Diamond)
         const turns = style === DanceSpin.Pivot ? 0.5 : style === DanceSpin.FullTurn ? 1 : 2
+        showTurn(turns, Math.max(1, counts))
+        if (Math.round(turns * fullTurnMs) > Math.max(1, counts) * count()) warnCut()
         if (style === DanceSpin.FullTurn) setArms(DanceArms.BothLevel)
         if (style === DanceSpin.Twirl) setArms(DanceArms.BothUp)
-        turn(direction, turns, Math.max(1, counts) * count())
+        turn(direction, turns, Math.max(1, counts) * count(), true)
         if (style === DanceSpin.Twirl) lightsOn()
         stop()
     }
@@ -317,11 +328,13 @@ namespace dance {
     //% group="Moves" weight=85
     export function box(style: DanceBox, direction: DanceDirection, counts: number, speed?: number) {
         start()
-        showMove("box " + ["square", "half box", "big box"][style], counts)
+        beginMove("box " + ["square", "half box", "big box"][style], counts, IconNames.Square)
         const total = Math.max(1, counts) * count()
         const sides = style === DanceBox.HalfBox ? 1 : 4
         const side = Math.idiv(total, sides)
         const s = pick(speed, style === DanceBox.BigBox ? 50 : 40)
+        showTurn(0.25, Math.max(1, counts) / sides / 2)
+        if (Math.round(0.25 * fullTurnMs) > Math.idiv(Math.idiv(Math.max(1, counts) * count(), sides), 2)) warnCut()
         if (style === DanceBox.BigBox) setArms(DanceArms.BothUp)
         else if (style === DanceBox.HalfBox) setArms(direction === DanceDirection.Left ? DanceArms.LeftUp : DanceArms.RightUp)
         else setArms(DanceArms.BothDown)
@@ -341,7 +354,7 @@ namespace dance {
     //% group="Moves" weight=80
     export function wiggle(style: DanceWiggle, counts: number) {
         start()
-        showMove("wiggle " + ["shimmy", "shake", "groove"][style], counts)
+        beginMove("wiggle " + ["shimmy", "shake", "groove"][style], counts, IconNames.Snake)
         const c = count()
         const n = Math.max(1, Math.round(counts))
         // shimmy: quarter-count wiggles; shake: sharp eighth-count wiggles; groove: half-count sways
@@ -367,7 +380,7 @@ namespace dance {
     //% group="Moves" weight=75
     export function pose(style: DancePose, counts: number) {
         start()
-        showMove("pose " + ["freeze", "jazz hands", "bow"][style], counts)
+        beginMove("pose " + ["freeze", "jazz hands", "bow"][style], counts, IconNames.StickFigure)
         stop()
         const total = Math.max(1, counts) * count()
         if (style === DancePose.JazzHands) {
@@ -448,19 +461,95 @@ namespace dance {
     }
 
     /**
-     * Sets how long one full turn takes at 60% spin speed, so spins and boxes turn
-     * the right amount. Time a full spin on your robot (robot motor tank 60% -60%)
-     * and enter it here.
+     * Sets how long one full turn takes on your robot, so spins and boxes turn the
+     * right amount. Time a full spin on your floor (robot motor tank 60% -60%) and
+     * enter it here. On carpet, if 60% barely turns, time it at a higher speed and
+     * set that speed too (click ＋): the time only holds at the speed you timed it.
      * @param ms milliseconds for one full turn, eg: 1200
+     * @param speed optional: the spin speed you timed it at (percent), eg: 60
      */
-    //% blockId=dance_full_turn block="one full turn takes $ms ms"
-    //% ms.defl=1200
-    //% group="Tuning" weight=10 advanced=true
-    export function setFullTurnTime(ms: number) {
+    //% blockId=dance_full_turn block="one full turn takes $ms ms||at spin speed $speed \\%"
+    //% ms.defl=1200 speed.min=20 speed.max=100 speed.defl=60
+    //% expandableArgumentMode="toggle"
+    //% group="Setup" weight=90
+    export function setFullTurnTime(ms: number, speed?: number) {
         fullTurnMs = Math.max(200, ms)
+        spinSpeed = speed === undefined || speed === null || speed <= 0 ? 60 : Math.clamp(20, 100, speed)
+        showSetup()
+    }
+
+    let iconsOn = true
+
+    /**
+     * Shows an icon for each move on the micro:bit's LEDs, pulsing on the beat
+     * (brightest on count 1). A conductor shows the dancer's icons too, by radio.
+     * Turn it off to use the LEDs for your own pictures.
+     * @param on show icons, eg: true
+     */
+    //% blockId=dance_show_icons block="show move icons $on"
+    //% on.shadow=toggleOnOff on.defl=true
+    //% group="Setup" weight=80
+    export function showIcons(on: boolean) {
+        iconsOn = on
+        if (!on) {
+            basic.clearScreen()
+            led.setBrightness(255)
+        }
     }
 
     // --- helpers --------------------------------------------------------------
+
+    const RADIO_MOVE = "dmove"
+    const ICON_CUT = -1
+
+    /** Starts a move: tells the simulator, and shows its icon here and on the conductor */
+    function beginMove(name: string, counts: number, icon: number) {
+        showMove(name, counts)
+        if (!iconsOn) return
+        showIcon(icon)
+        startPulse()
+        radio.sendValue(RADIO_MOVE, icon)
+    }
+
+    function showIcon(icon: number) {
+        if (icon === ICON_CUT) images.iconImage(IconNames.No).plotImage(0)
+        else images.iconImage(icon).plotImage(0)
+    }
+
+    let pulsing = false
+    /** Pulses the LEDs on every count, brightest on count 1 of each bar */
+    function startPulse() {
+        if (pulsing) return
+        pulsing = true
+        control.inBackground(() => {
+            let n = 0
+            while (true) {
+                if (iconsOn) {
+                    led.setBrightness(n % 4 === 0 ? 255 : 120)
+                    basic.pause(Math.min(120, count() / 3))
+                    led.setBrightness(30)
+                    basic.pause(Math.max(0, count() - Math.min(120, count() / 3)))
+                } else basic.pause(count())
+                n++
+            }
+        })
+    }
+
+    /** Shows the warning icon when a turn will be cut short (here and on the conductor) */
+    function warnCut() {
+        if (!iconsOn) return
+        showIcon(ICON_CUT)
+        radio.sendValue(RADIO_MOVE, ICON_CUT)
+    }
+
+    // A conductor (a micro:bit that isn't dancing) shows the dancer's icons.
+    // A student's own "on radio received value" replaces this; their "start"
+    // string handler is untouched.
+    radio.onReceivedValue(function (name: string, value: number) {
+        if (name !== RADIO_MOVE || ready || !iconsOn) return
+        showIcon(value)
+        startPulse()
+    })
 
     /**
      * Tells the simulator which move is starting, for its beat display.
@@ -471,6 +560,33 @@ namespace dance {
         if (move !== ownMoveName) ownMoveName = "your move"
         startBeatClock()
         control.simmessages.send("dance", Buffer.fromUTF8(JSON.stringify({ type: "move", move: move, counts: counts, bpm: bpm })), false)
+    }
+
+    /**
+     * Tells the simulator a spin's turn has finished and its hold begins, for the score.
+     * Does nothing on a real micro:bit.
+     */
+    //% shim=TD_NOOP blockHidden=true
+    export function showTurnDone() {
+        control.simmessages.send("dance", Buffer.fromUTF8("{\"type\":\"hold\"}"), false)
+    }
+
+    /**
+     * Tells the simulator the tempo and full-turn time, for its turn maths.
+     * Does nothing on a real micro:bit.
+     */
+    //% shim=TD_NOOP blockHidden=true
+    export function showSetup() {
+        control.simmessages.send("dance", Buffer.fromUTF8(JSON.stringify({ type: "setup", bpm: bpm, fullTurnMs: fullTurnMs, spinSpeed: spinSpeed })), false)
+    }
+
+    /**
+     * Tells the simulator how long a turn needs and how many counts it has,
+     * so it can warn when a turn will be cut short. Does nothing on a real micro:bit.
+     */
+    //% shim=TD_NOOP blockHidden=true
+    export function showTurn(turns: number, counts: number) {
+        control.simmessages.send("dance", Buffer.fromUTF8(JSON.stringify({ type: "turn", turns: turns, counts: counts, bpm: bpm, fullTurnMs: fullTurnMs })), false)
     }
 
     let beatClock = false
@@ -508,19 +624,20 @@ namespace dance {
         robot.motorStop()
     }
 
-    // Turns on the spot by a number of turns within the given time. If the time
-    // is longer than the turn needs, the robot turns and then waits, so it stays on the beat.
     /**
      * Turns on the spot at the calibrated spin speed, so the amount is reliable.
-     * Extra time becomes a hold. Too little time: the turn still finishes and the
-     * move runs over its counts (no hidden speed-up, which made turns inaccurate).
+     * Extra time becomes a hold. Too little time: the turn is cut short when the
+     * time runs out, so the routine stays on the beat (no hidden speed-up, which
+     * made turns inaccurate). The simulator warns with the maths.
      */
-    function turn(direction: DanceDirection, turns: number, ms: number) {
+    function turn(direction: DanceDirection, turns: number, ms: number, showHold?: boolean) {
         const needed = Math.round(turns * fullTurnMs)
-        const s = direction === DanceDirection.Left ? -SPIN_SPEED : SPIN_SPEED
-        drive(s, -s, needed)
+        const t = Math.min(needed, Math.round(ms))
+        const s = direction === DanceDirection.Left ? -spinSpeed : spinSpeed
+        drive(s, -s, t)
         stop()
-        if (ms > needed) basic.pause(ms - needed)
+        if (showHold) showTurnDone()
+        if (ms > t) basic.pause(ms - t)
     }
 
     function scaleColor(color: number, step: number, steps: number): number {

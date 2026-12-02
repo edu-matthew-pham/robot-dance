@@ -39,7 +39,7 @@ radio.setGroup(1)
 
 ## Match the tempo
 
-The melody block has its **own tempo** number (120 bpm). ``||dance:set tempo||`` doesn't change it.
+The melody block has its **own tempo** number (120 bpm). ``||dance:set tempo||`` sets the speed of built-in songs, like the one in the Conductor tutorial, but a melody you write carries its own number, and ``||dance:set tempo||`` doesn't change it.
 
 Keep the two numbers the **same**, or the music and the robot will drift apart. If you change one, change the other.
 
@@ -111,7 +111,7 @@ radio.setGroup(1)
 
 Press **A** on the conductor. Each phrase of music should start a new pair of moves.
 
-If a move runs over, everything after it is late. Give spins enough counts, or use a shorter move.
+If the beat bar warns that a spin was **cut short**, give it more counts or use a smaller turn. **Turn maths** under the stage shows how many counts each spin needs.
 
 ## On your own: finish the song
 
@@ -120,7 +120,7 @@ If a move runs over, everything after it is late. Give spins enough counts, or u
 - When a phrase repeats, its moves repeat, so the audience can hear and see the pattern.
 - The second C pivots the **other way**, so the two halves mirror each other and the robot ends up facing the front again.
 
-The beat bar shows when it works: every phrase on time, nothing running over.
+The beat bar shows when it works: every phrase on time, no spin cut short.
 
 Have a go first, help's here if you need it.
 
@@ -175,5 +175,5 @@ You built a song from phrases and matched moves to each one. Plan your routine t
 You also built the same moves more than once. Next you'll add arms and lights, and turn moves you repeat into your own blocks.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.6.0
 ```

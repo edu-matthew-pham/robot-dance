@@ -86,6 +86,8 @@ A second micro:bit appears beside it: that's your robot's micro:bit. The music p
 
 Under each micro:bit you can see its role. The conductor never appears on the stage, because in real life it's just a micro:bit in someone's hand.
 
+Look at the conductor's screen: it shows the robot's move icons too. The robot sends each one by radio, so on the real thing you can see what your robot is doing from the micro:bit in your hand.
+
 ## One tempo for both
 
 ``||dance:set tempo||`` sets the speed of the music **and** the length of a count, so the robot and the song stay together.
@@ -159,5 +161,5 @@ Your robot now starts on a cue, in time with the music, the way a dancer waits f
 Next you'll write your own music, phrase by phrase.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.6.0
 ```

@@ -9,6 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm install -g makecode
-      # Builds for V1 and V2. Only V2 is supported for full routines; test.ts is
-      # kept small enough to also fit V1 so this still checks that the code compiles.
+      # micro:bit V2 only (pxt.json disablesVariants mbdal): move icons send by
+      # radio, and the radio code no longer fits a V1 even for test.ts.
       - run: makecode -f size
