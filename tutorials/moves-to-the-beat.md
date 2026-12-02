@@ -121,6 +121,8 @@ You might see the arms move too. Each Dance move has its own arm style built in.
 
 Under the stage, the **beat bar** counts 1, 2, 3, 4 and shows which move is running, so you can check each move lands on the beat.
 
+Click **Score** on the beat bar to see your whole dance laid out in beats: one row per 4 counts, each move a coloured bar. A spin shows its turn, then a lighter hold. It fills in as the dance plays, like a recording. (If you have a paper score sheet, count along and fill it in first, then open the Score and compare.)
+
 Watch the micro:bit too: each move shows an **icon** (a roller skate for glide, a diamond for spin), and the screen pulses on every beat, brightest on count 1. On the real robot, that's how you can tell which move it's doing. A cross means a spin was cut short. (If you'd rather use the LEDs for your own pictures, ``||dance:show move icons||`` can turn them off.)
 
 ```blocks
@@ -140,7 +142,9 @@ Just like your version by hand: the glides stretch or squeeze to fit the beat, t
 
 Now try **200** again. By hand, your spin ran over and made everything late. The Dance blocks choose **timing** instead: when a spin doesn't have enough counts, they cut the turn short so the next move still starts on the beat. The turn comes out smaller, so the beat bar warns you.
 
-How many counts does a spin need? Open **Turn maths** under the stage. It does the sum with your own tempo and turn time, the same maths you did by hand: the turn's ms ÷ one count's ms, rounded **up**.
+Look at the **Score**: the spin stops with a red edge at the end of its last count, and a dashed red line shows how far the turn still had to go.
+
+How many counts does it need? **Click the spin** in the Score. **Turn maths** opens with that spin's numbers: the same sum you did by hand, the turn's ms ÷ one count's ms, rounded **up**. Try the sliders there to see what would fit. They don't change your code.
 
 ## Hold still
 
