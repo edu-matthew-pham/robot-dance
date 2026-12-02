@@ -21,7 +21,7 @@ Every Dance block is built from the [robot extension's](https://github.com/edu-m
 | `one count (ms)` | Reports one count in ms |
 | `2 counts` | Reports `counts × one count` in ms (rounded). Use it in any ms slot so your own moves stay on the beat |
 | `rest for 1 counts` | `pause(counts × one count)`. Motors are not stopped first |
-| `move name "my move"` | Names your own move for robotsim's beat bar. Does nothing on a real robot |
+| `move name "my move"` | Names a move you built from Robot blocks, for robotsim's beat bar (Dance moves name themselves, so a combination of them doesn't need it). Does nothing on a real robot |
 
 ## Moves
 

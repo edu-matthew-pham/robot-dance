@@ -15,7 +15,8 @@ Goals, in any order:
 - [ ] The robot starts when the conductor presses **A**.
 - [ ] The dance lasts **16 counts**: one 8-count phrase for each melody.
 - [ ] Every spin turns all the way: the beat bar never says "cut short". (**Turn maths** under the stage shows how many counts a spin needs.)
-- [ ] It uses at least **one move of your own** (a function).
+- [ ] It uses at least **one move of your own**: moves combined into a function.
+- [ ] Extra challenge: a move **built from scratch**, with arms you chose.
 - [ ] It uses **arms or lights** at least once.
 - [ ] It ends in a **pose**.
 
@@ -27,8 +28,9 @@ Have a go first, help's here if you need it.
 
 - Start on **A**: the cue in tutorial 3, *The robot's part*.
 - **16 counts**: add up the counts on your moves, like 4 + 4 + 4 + 4 in tutorial 4, *Moves for each phrase*.
-- **Your own move**: a function, as in tutorial 5, *Your own move*. Give it a ``||dance:move name||`` so the beat bar shows it.
+- **Your own move**: a function, as in tutorial 5, *Combine moves into your own*.
 - **Arms or lights** and a **pose**: the **Dance** blocks, tutorial 5.
+- **Built from scratch**: tutorial 6, *Make it yours*. Give it a ``||dance:move name||`` so the beat bar shows it.
 
 **Still stuck?** Start with ``||radio:on radio received||`` and **if** receivedString = "start". Inside it, put moves whose counts add up to 16, ending with a pose. Your own move goes in like any other block.
 
@@ -46,7 +48,6 @@ radio.setGroup(1)
 
 ```blocks
 function sparkleSpin () {
-    dance.moveName("sparkle spin")
     dance.lightsOn()
     dance.setArms(DanceArms.BothUp)
     dance.spin(DanceSpin.Pivot, DanceDirection.Left, 4)

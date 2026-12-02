@@ -1,10 +1,10 @@
-# Arms, lights and your own moves
+# Arms, lights and custom moves
 
-## Arms, lights and your own moves @showdialog
+## Arms, lights and custom moves @showdialog
 
 The wheels are your robot's footwork. Arms and lights are its style.
 
-In this tutorial you'll control the arms and lights, look inside a ready-made move to see how it's built, and then make a move of your own.
+In this tutorial you'll control the arms and lights, change the ready-made moves, and then combine moves into a move of your own.
 
 ## Arm positions
 
@@ -78,110 +78,71 @@ dance.rest(2)
 dance.lightsOff()
 ```
 
-## Inside a ready-made move
+## Change a ready-made move
 
-The ready-made Dance moves are built from the same blocks you already know.
+Every Dance move has settings you can change right on the block:
 
-Here's **glide walk** built by hand. Each count: one arm up, and drive forward for **1 count**. The ``||dance:2 counts||`` block works out how many ms that many counts last at the current tempo, so it stays on the beat.
+- the **style** dropdown: glide **walk**, **run** or **entrance**
+- the **counts**: how long it lasts
+- the **direction** on spins and boxes: left or right
+- the **speed** on glides and boxes: click **＋**
 
-Build it: open **Advanced › Functions**, click **Make a Function**, and call it **myWalk**. Put the blocks inside, then add ``||functions:call myWalk||`` to ``||basic:on start||``.
+Try a slow, grand entrance: ``||dance:glide entrance for 8 counts||``, then click **＋** and set the speed to **20**. Then a quick run for **2** counts. Same action, very different feeling.
+
+Many moves come with their own arms and lights built in. To choose those yourself, you'll build a move from scratch in the next tutorial.
 
 ```blocks
-function myWalk () {
-    for (let index = 0; index < 2; index++) {
-        dance.setArms(DanceArms.LeftUp)
-        robot.motorTank(40, 40, dance.countsMs(1))
-        dance.setArms(DanceArms.RightUp)
-        robot.motorTank(40, 40, dance.countsMs(1))
-    }
-    robot.motorStop()
-}
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
-myWalk()
+dance.glide(DanceGlide.Entrance, 8, 20)
+dance.glide(DanceGlide.Run, 2)
 ```
 
-## Compare
+## Combine moves into your own
 
-Add the ready-made ``||dance:glide walk for 4 counts||`` after ``||functions:call myWalk||``.
+A few moves that go well together can become **your own move**, with its own name, that you can use again and again.
 
-The two should look almost the same: four counts of walking with the arms taking turns. Now you know what the ready-made move is doing, you can change it.
+Open **Advanced › Functions**, click **Make a Function**, and call it **showOff**. Inside it put ``||dance:set dance light colour||``, ``||dance:glide run for 2 counts||``, ``||dance:spin pivot right for 2 counts||`` and ``||dance:pose jazz hands for 2 counts||``.
 
-```blocks
-function myWalk () {
-    for (let index = 0; index < 2; index++) {
-        dance.setArms(DanceArms.LeftUp)
-        robot.motorTank(40, 40, dance.countsMs(1))
-        dance.setArms(DanceArms.RightUp)
-        robot.motorTank(40, 40, dance.countsMs(1))
-    }
-    robot.motorStop()
-}
-robot.kitronikMoveMotor.start()
-dance.setTempo(120)
-dance.setFullTurnTime(1300)
-myWalk()
-dance.glide(DanceGlide.Walk, 4)
-```
-
-## Your own move
-
-Make a new function for a move of your own. Here's one idea, a **victory glide**: lights on, both arms up, a slow glide, then lights off.
-
-Change it however you like: different arms, colours, speeds or counts. The same footwork with different arms and lights can read as a completely different move.
-
-Start each of your moves with ``||dance:move name||`` and give it a name. The beat bar under the stage then shows which of your moves is running.
+Then add ``||functions:call showOff||`` to ``||basic:on start||``. One block now does a whole 6-count move.
 
 ```blocks
-function victoryGlide () {
-    dance.moveName("victory glide")
+function showOff () {
     dance.setLightColor(0xffff00)
-    dance.lightsOn()
-    dance.setArms(DanceArms.BothUp)
-    robot.motorTank(30, 30, dance.countsMs(4))
-    robot.motorStop()
-    dance.lightsOff()
+    dance.glide(DanceGlide.Run, 2)
+    dance.spin(DanceSpin.Pivot, DanceDirection.Right, 2)
+    dance.pose(DancePose.JazzHands, 2)
 }
+robot.kitronikMoveMotor.start()
+dance.setTempo(120)
+dance.setFullTurnTime(1300)
+showOff()
 ```
 
 ## On your own: put it in a dance
 
-**Goal:** a short dance, at least 8 counts, that mixes your own moves with ready-made ones. Try it without the hint first; the hint shows one example.
-
-Your functions are moves you can reuse as many times as you like.
+**Goal:** a short dance, at least 8 counts, that uses your own move and some ready-made ones. Change showOff, or make a new one, so it's yours.
 
 Have a go first, help's here if you need it.
 
-**Stuck?** Your function is a block under **Functions**: drag ``||functions:call||`` in like any other move. You did it in *Inside a ready-made move*.
+**Stuck?** Your function is a block under **Functions**: drag ``||functions:call||`` in like any other move. You did it in *Combine moves into your own*.
 
 **Still stuck?** Call your own move, then a ready-made one, then your own move again. Check the counts add up to at least 8.
 
 ```blocks
-function myWalk () {
-    for (let index = 0; index < 2; index++) {
-        dance.setArms(DanceArms.LeftUp)
-        robot.motorTank(40, 40, dance.countsMs(1))
-        dance.setArms(DanceArms.RightUp)
-        robot.motorTank(40, 40, dance.countsMs(1))
-    }
-    robot.motorStop()
-}
-function victoryGlide () {
-    dance.moveName("victory glide")
+function showOff () {
     dance.setLightColor(0xffff00)
-    dance.lightsOn()
-    dance.setArms(DanceArms.BothUp)
-    robot.motorTank(30, 30, dance.countsMs(4))
-    robot.motorStop()
-    dance.lightsOff()
+    dance.glide(DanceGlide.Run, 2)
+    dance.spin(DanceSpin.Pivot, DanceDirection.Right, 2)
+    dance.pose(DancePose.JazzHands, 2)
 }
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
-myWalk()
-dance.spin(DanceSpin.Pivot, DanceDirection.Left, 2)
-victoryGlide()
+showOff()
+dance.rock(DanceRock.StepTouch, 2)
+showOff()
 dance.pose(DancePose.Bow, 4)
 ```
 
@@ -193,9 +154,9 @@ If an arm moves the wrong way, its servo is fitted the other way round. Try the 
 
 ## Well done
 
-You can style moves with arms and lights, and build your own moves from simple blocks.
+You can style moves with arms and lights, change the ready-made moves, and combine them into moves of your own.
 
-Next: your first routine, on your own.
+Next: build a move from scratch, so you choose every detail. Or, if your teacher says so, go straight to your first routine.
 
 ```package
 robot-dance=github:edu-matthew-pham/robot-dance#v0.6.0
