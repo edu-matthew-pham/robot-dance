@@ -39,7 +39,7 @@ radio.setGroup(1)
 
 ## Match the tempo
 
-The melody block has its **own tempo** number (120 bpm). ``||dance:set tempo||`` doesn't change it.
+The melody block has its **own tempo** number (120 bpm). ``||dance:set tempo||`` sets the speed of built-in songs, like the one in the Conductor tutorial, but a melody you write carries its own number, and ``||dance:set tempo||`` doesn't change it.
 
 Keep the two numbers the **same**, or the music and the robot will drift apart. If you change one, change the other.
 
@@ -175,5 +175,5 @@ You built a song from phrases and matched moves to each one. Plan your routine t
 You also built the same moves more than once. Next you'll add arms and lights, and turn moves you repeat into your own blocks.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.6.0
 ```

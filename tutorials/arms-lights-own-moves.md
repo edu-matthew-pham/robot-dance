@@ -12,8 +12,6 @@ The tempo and turn blocks are already set up. Add ``||dance:arms both up||`` und
 
 Watch the arms in the audience view under the stage. Try the other positions in the dropdown too.
 
-Each arm is moved by a small motor called a **servo**. The code tells it an angle, and it turns to that angle and holds it.
-
 ```template
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
@@ -29,17 +27,29 @@ dance.rest(2)
 dance.setArms(DanceArms.BothDown)
 ```
 
+## Inside an arm
+
+Each arm is moved by a small motor called a **servo**. The code tells it an angle from **0** to **180**, and it turns to that angle and holds it.
+
+Replace the arm blocks with ``||robot:robot arm 0 angle 90°||`` from **Robot › Accessories**. Arm **0** is the left arm. Try **0**, **90** and **180** and watch it.
+
+Now add one for arm **1**, the right arm. Which number lifts it? It's the other end: the two servos face opposite ways, so the same number moves them in opposite directions.
+
+```blocks
+robot.kitronikMoveMotor.start()
+dance.setTempo(120)
+dance.setFullTurnTime(1300)
+robot.armAngle(0, 0)
+robot.armAngle(1, 180)
+```
+
 ## Arm angles
 
-For poses in between, use ``||dance:raise left arm 45° right arm 45°||``.
+Working out opposite numbers for every pose gets fiddly. The Dance block ``||dance:raise left arm 45° right arm 45°||`` does it for you: you say how far each arm is **raised**, and it works out each servo's angle.
 
 **90** is straight up, **0** is level and **-90** is straight down. Each arm can be different: try left **90** and right **0**.
 
-~hint How does it work?
-
-The two servos are mounted facing opposite ways, so to raise both arms the same amount, they actually turn in opposite directions. The block works that out for you. Open **Robot data** under the stage to see the real servo angles change.
-
-hint~
+Open **Robot data** under the stage to see the real servo angles it sends.
 
 ```blocks
 robot.kitronikMoveMotor.start()
@@ -177,7 +187,7 @@ dance.pose(DancePose.Bow, 4)
 
 Download and watch the arms. Depending on how your arms are fitted, "up" might go the wrong way or not quite reach straight up.
 
-If an arm moves the wrong way, try the other angle (swap **90** for **-90**) and note it down. You can also change which way the arm is mounted.
+If an arm moves the wrong way, its servo is fitted the other way round. Try the other angle (swap **90** for **-90**) and note it down, or change which way the arm is mounted. ``||robot:robot arm||`` shows you what the servo really does.
 
 ## Well done
 
@@ -186,5 +196,5 @@ You can style moves with arms and lights, and build your own moves from simple b
 Next: your first routine, on your own.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.6.0
 ```

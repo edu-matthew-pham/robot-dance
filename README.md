@@ -8,9 +8,12 @@ Try it in the simulator: https://robotsim.learningwaypoints.com
 
 ## Blocks
 
+**Setup** (in `on start`)
+- `set tempo to 120 bpm` (also sets the tempo for built-in songs, so music beats and dance counts match; a melody you write keeps its own tempo)
+- `one full turn takes 1200 ms`, so spins and boxes turn the right amount on your robot. Click ＋ to set the spin speed you timed it at (default 60%), e.g. a higher speed on carpet. The time only holds at that speed.
+
 **Tempo**
-- `set tempo to 120 bpm` (also sets the tempo for music blocks, so music beats and dance counts match)
-- `one count (ms)`, `rest for 1 counts`
+- `one count (ms)`, `2 counts` (ms for any number of counts, for your own moves), `rest for 1 counts`, `move name`
 
 **Moves** (six actions, three styles each)
 
@@ -32,7 +35,7 @@ glide and box have an optional speed (click ＋ on the block): `glide walk for 4
 - `raise left arm 45° right arm 45°` (90 up, 0 level, -90 down; the mirrored servo angles are handled for you)
 - `set dance light colour`, `lights on`, `lights off`
 
-**Tuning** (advanced): `one full turn takes 1200 ms`, so spins and boxes turn the right amount on your robot.
+What each block does underneath (speeds, times, angles): see [REFERENCE.md](REFERENCE.md).
 
 **Hardware:** made for micro:bit V2. The original micro:bit (V1) has much less space, so longer routines may not fit.
 

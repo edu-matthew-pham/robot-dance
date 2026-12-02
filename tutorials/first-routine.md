@@ -86,5 +86,5 @@ Any you needed help with are worth practising in your own routine.
 You built a routine with no steps to follow. Next, you'll design your own: your song, your moves, and the reasons behind them.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.6.0
 ```

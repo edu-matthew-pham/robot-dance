@@ -159,5 +159,5 @@ Your robot now starts on a cue, in time with the music, the way a dancer waits f
 Next you'll write your own music, phrase by phrase.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.5.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.6.0
 ```

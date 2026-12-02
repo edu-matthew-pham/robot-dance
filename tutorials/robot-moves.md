@@ -101,6 +101,8 @@ Don't chase perfection. Close enough is good enough: a dance is judged on its id
 
 Write down your **full-turn time at 60%** and where you tested it.
 
+On thick carpet, 60% might barely turn the robot, or take a very long time. If so, try **80%** (left **80%**, right **-80%**), time it again, and write down the speed with the time. The two numbers go together.
+
 ## There and back
 
 Here's a check of your numbers: drive out, spin **half** your full-turn time, then drive back.

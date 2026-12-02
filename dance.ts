@@ -85,14 +85,14 @@ enum DanceArms {
  * Dance moves timed to the beat
  */
 //% weight=90 color="#e6007e" icon="" block="Dance"
-//% groups='["Tempo", "Moves", "Arms and lights", "Crew", "Tuning"]'
+//% groups='["Setup", "Tempo", "Moves", "Arms and lights", "Crew"]'
 namespace dance {
     let bpm = 120
     let lightColor = 0xff00ff
-    let fullTurnMs = 1200 // time for one full turn at SPIN_SPEED; tune for your robot
+    let fullTurnMs = 1200 // time for one full turn at spinSpeed; tune for your robot
+    let spinSpeed = 60 // motor speed (percent) for spins and box turns
     let ready = false
 
-    const SPIN_SPEED = 60
     // arm angles for "up", "level" and "down" (how far each arm is raised)
     const UP = 60
     const DOWN = -60
@@ -104,7 +104,7 @@ namespace dance {
      */
     //% blockId=dance_set_tempo block="set tempo to $value bpm"
     //% value.min=40 value.max=200 value.defl=120
-    //% group="Tempo" weight=100
+    //% group="Setup" weight=100
     export function setTempo(value: number) {
         bpm = Math.clamp(40, 200, value)
         music.setTempo(bpm)
@@ -300,7 +300,7 @@ namespace dance {
         const turns = style === DanceSpin.Pivot ? 0.5 : style === DanceSpin.FullTurn ? 1 : 2
         if (style === DanceSpin.FullTurn) setArms(DanceArms.BothLevel)
         if (style === DanceSpin.Twirl) setArms(DanceArms.BothUp)
-        turn(direction, turns, Math.max(1, counts) * count())
+        turn(direction, turns, Math.max(1, counts) * count(), true)
         if (style === DanceSpin.Twirl) lightsOn()
         stop()
     }
@@ -448,16 +448,20 @@ namespace dance {
     }
 
     /**
-     * Sets how long one full turn takes at 60% spin speed, so spins and boxes turn
-     * the right amount. Time a full spin on your robot (robot motor tank 60% -60%)
-     * and enter it here.
+     * Sets how long one full turn takes on your robot, so spins and boxes turn the
+     * right amount. Time a full spin on your floor (robot motor tank 60% -60%) and
+     * enter it here. On carpet, if 60% barely turns, time it at a higher speed and
+     * set that speed too (click ＋): the time only holds at the speed you timed it.
      * @param ms milliseconds for one full turn, eg: 1200
+     * @param speed optional: the spin speed you timed it at (percent), eg: 60
      */
-    //% blockId=dance_full_turn block="one full turn takes $ms ms"
-    //% ms.defl=1200
-    //% group="Tuning" weight=10 advanced=true
-    export function setFullTurnTime(ms: number) {
+    //% blockId=dance_full_turn block="one full turn takes $ms ms||at spin speed $speed \\%"
+    //% ms.defl=1200 speed.min=20 speed.max=100 speed.defl=60
+    //% expandableArgumentMode="toggle"
+    //% group="Setup" weight=90
+    export function setFullTurnTime(ms: number, speed?: number) {
         fullTurnMs = Math.max(200, ms)
+        spinSpeed = speed === undefined || speed === null || speed <= 0 ? 60 : Math.clamp(20, 100, speed)
     }
 
     // --- helpers --------------------------------------------------------------
@@ -471,6 +475,15 @@ namespace dance {
         if (move !== ownMoveName) ownMoveName = "your move"
         startBeatClock()
         control.simmessages.send("dance", Buffer.fromUTF8(JSON.stringify({ type: "move", move: move, counts: counts, bpm: bpm })), false)
+    }
+
+    /**
+     * Tells the simulator a spin's turn has finished and its hold begins, for the score.
+     * Does nothing on a real micro:bit.
+     */
+    //% shim=TD_NOOP blockHidden=true
+    export function showTurnDone() {
+        control.simmessages.send("dance", Buffer.fromUTF8("{\"type\":\"hold\"}"), false)
     }
 
     let beatClock = false
@@ -515,11 +528,12 @@ namespace dance {
      * Extra time becomes a hold. Too little time: the turn still finishes and the
      * move runs over its counts (no hidden speed-up, which made turns inaccurate).
      */
-    function turn(direction: DanceDirection, turns: number, ms: number) {
+    function turn(direction: DanceDirection, turns: number, ms: number, showHold?: boolean) {
         const needed = Math.round(turns * fullTurnMs)
-        const s = direction === DanceDirection.Left ? -SPIN_SPEED : SPIN_SPEED
+        const s = direction === DanceDirection.Left ? -spinSpeed : spinSpeed
         drive(s, -s, needed)
         stop()
+        if (showHold) showTurnDone()
         if (ms > needed) basic.pause(ms - needed)
     }
 
