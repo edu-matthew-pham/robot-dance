@@ -38,7 +38,7 @@ glide and box have an optional speed (click ＋ on the block): `glide walk for 4
 
 What each block does underneath (speeds, times, angles): see [REFERENCE.md](REFERENCE.md).
 
-**Hardware:** made for micro:bit V2. The original micro:bit (V1) has much less space, so longer routines may not fit.
+**Hardware:** micro:bit V2 only. The extension is marked V2-only (the original V1 has too little space once radio and music are in).
 
 ## Use as extension
 
