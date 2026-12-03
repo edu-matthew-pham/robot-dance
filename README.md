@@ -20,7 +20,7 @@ Try it in the simulator: https://robotsim.learningwaypoints.com
 
 | Action | Styles |
 |---|---|
-| glide | walk, run, entrance |
+| glide | walk, run, entrance, moonwalk (backward) |
 | rock | step touch, kick, bounce |
 | spin (left/right) | pivot (half turn), full turn, twirl (two turns) |
 | box (left/right) | square, half box, big box |

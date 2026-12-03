@@ -81,7 +81,7 @@ Now the robot's part. Add ``||radio:on radio received receivedString||`` and che
 Give each phrase **8 counts** of moves, and let the **music** choose them. Listen to where each phrase goes:
 
 - **A** climbs up, reaching its top on "little star": glide forward 4 as it climbs, then **jazz hands** 4 to sparkle like a star.
-- **B** steps back down to where it started: a gentle **step touch** 4 while it wonders, then a **bow** 4 as it lands.
+- **B** steps back down to where it started, so the robot goes back to where it started too: a **moonwalk** 4 (a glide backwards, undoing the walk), then a **bow** 4 as it lands.
 - **C** starts high and floats down ("up above the world so high"): a **pivot** 4 and a light **bounce** 4.
 
 Start with **A B C** and test it before you add the rest.
@@ -100,7 +100,7 @@ radio.onReceivedString(function (receivedString) {
     if (receivedString == "start") {
         dance.glide(DanceGlide.Walk, 4)
         dance.pose(DancePose.JazzHands, 4)
-        dance.rock(DanceRock.StepTouch, 4)
+        dance.glide(DanceGlide.Moonwalk, 4)
         dance.pose(DancePose.Bow, 4)
         dance.spin(DanceSpin.Pivot, DanceDirection.Left, 4)
         dance.rock(DanceRock.Bounce, 4)
@@ -125,6 +125,7 @@ If the beat bar warns that a spin was **cut short**, give it more counts or use 
 
 - When a phrase repeats, its moves repeat, so the audience can hear and see the pattern.
 - The second C pivots the **other way**, so the two halves mirror each other and the robot ends up facing the front again.
+- Every walk forward has a moonwalk back, so the robot finishes where it started. Plan your own routine the same way, or it will run out of stage.
 
 The beat bar shows when it works: every phrase on time, no spin cut short.
 
@@ -148,7 +149,7 @@ radio.onReceivedString(function (receivedString) {
     if (receivedString == "start") {
         dance.glide(DanceGlide.Walk, 4)
         dance.pose(DancePose.JazzHands, 4)
-        dance.rock(DanceRock.StepTouch, 4)
+        dance.glide(DanceGlide.Moonwalk, 4)
         dance.pose(DancePose.Bow, 4)
         dance.spin(DanceSpin.Pivot, DanceDirection.Left, 4)
         dance.rock(DanceRock.Bounce, 4)
@@ -156,7 +157,7 @@ radio.onReceivedString(function (receivedString) {
         dance.rock(DanceRock.Bounce, 4)
         dance.glide(DanceGlide.Walk, 4)
         dance.pose(DancePose.JazzHands, 4)
-        dance.rock(DanceRock.StepTouch, 4)
+        dance.glide(DanceGlide.Moonwalk, 4)
         dance.pose(DancePose.Bow, 4)
     }
 })
@@ -188,5 +189,5 @@ You built a song from phrases and matched moves to each one. Plan your routine t
 You also built the same moves more than once. Next you'll add arms and lights, and turn moves you repeat into your own blocks.
 
 ```package
-robot-dance=github:edu-matthew-pham/robot-dance#v0.6.0
+robot-dance=github:edu-matthew-pham/robot-dance#v0.7.0
 ```
