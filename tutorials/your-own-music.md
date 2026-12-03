@@ -16,6 +16,8 @@ Click the melody to open the editor. Set the notes for "Twinkle twinkle little s
 
 A higher square is a higher note. An empty column is a **rest**: one count of silence.
 
+The starting code turns the built-in speaker off, so in class the music only plays in your headphones (pin 0). In robotsim you'll still hear it.
+
 ```template
 input.onButtonPressed(Button.A, function () {
     radio.sendString("start")
@@ -24,6 +26,7 @@ robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
 radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
 ```
 
 ```blocks
@@ -35,6 +38,7 @@ robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
 radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
 ```
 
 ## Match the tempo
@@ -67,6 +71,7 @@ robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
 radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
 ```
 
 ## Moves for each phrase
@@ -105,6 +110,7 @@ robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
 radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
 ```
 
 ## Try it
@@ -158,6 +164,7 @@ robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
 radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
 ```
 
 ## Your turn

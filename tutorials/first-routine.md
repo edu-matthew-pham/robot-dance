@@ -44,6 +44,7 @@ robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
 radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
 ```
 
 ```blocks
@@ -70,6 +71,7 @@ robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
 radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
 ```
 
 ## Check on the real robot
