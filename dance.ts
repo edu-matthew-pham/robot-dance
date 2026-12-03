@@ -14,6 +14,8 @@ enum DanceGlide {
     Run,
     //% block="entrance"
     Entrance,
+    //% block="moonwalk (back)"
+    Moonwalk,
 }
 
 enum DanceRock {
@@ -223,7 +225,9 @@ namespace dance {
     }
 
     /**
-     * Glides forward: walk, run or entrance. Lower the speed to travel less.
+     * Glides: walk, run or entrance forward, or moonwalk backward (the same
+     * speed as walk, so a walk and a moonwalk of the same counts end where they
+     * started). Lower the speed to travel less.
      * @param counts how many counts, eg: 4
      * @param speed optional: how fast (percent); leave out for the style's speed, eg: 30
      */
@@ -233,7 +237,7 @@ namespace dance {
     //% group="Moves" weight=100
     export function glide(style: DanceGlide, counts: number, speed?: number) {
         start()
-        beginMove("glide " + ["walk", "run", "entrance"][style], counts, IconNames.Rollerskate)
+        beginMove("glide " + ["walk", "run", "entrance", "moonwalk"][style], counts, IconNames.Rollerskate)
         const n = Math.max(1, Math.round(counts))
         if (style === DanceGlide.Run) {
             const s = pick(speed, 80)
@@ -246,6 +250,13 @@ namespace dance {
             setArms(DanceArms.BothUp)
             lightsOn()
             drive(s, s, n * count())
+        } else if (style === DanceGlide.Moonwalk) {
+            // the walk in reverse: same speed and arm swing, so it undoes a walk
+            const s = pick(speed, 40)
+            for (let i = 0; i < n; i++) {
+                setArms(i % 2 === 0 ? DanceArms.LeftUp : DanceArms.RightUp)
+                drive(-s, -s, count())
+            }
         } else {
             const s = pick(speed, 40)
             for (let i = 0; i < n; i++) {

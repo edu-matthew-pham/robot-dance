@@ -33,6 +33,7 @@ All moves last their counts (minimum 1) and stop the motors at the end, **except
 | **glide** | walk | 40, 40 for the whole count | left up, right up, alternating each count | — |
 | | run | 80, 80 in half-counts | alternating each half-count | — |
 | | entrance | 35, 35 for all counts | both up | on |
+| | moonwalk | −40, −40 (backward) for the whole count | left up, right up, alternating each count | — |
 | **rock** | step touch | 35 forward for ½ count, 35 back for ½ | both level | — |
 | | kick | 70 forward ¼, 70 back ¼, then still ½ | right up, then both down | on, then off |
 | | bounce | 50 forward/back in four ¼-counts | alternating each count | — |
@@ -46,7 +47,7 @@ All moves last their counts (minimum 1) and stop the motors at the end, **except
 | | jazz hands | stopped | both up | on and off, 4 changes per count |
 | | bow | stopped | both down | fade out in 6 steps |
 
-**Optional speed (＋)** on glide and box replaces the style's speed (walk 40, run 80, entrance 35, square/half box 40, big box 50). Clamped to 5–100. Lower speed = less distance in the same counts.
+**Optional speed (＋)** on glide and box replaces the style's speed (walk 40, run 80, entrance 35, moonwalk 40, square/half box 40, big box 50). Clamped to 5–100. Lower speed = less distance in the same counts.
 
 ### Spins, timing and turns cut short
 

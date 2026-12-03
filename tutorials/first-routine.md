@@ -44,6 +44,7 @@ robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
 radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
 ```
 
 ```blocks
@@ -70,11 +71,14 @@ robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
 radio.setGroup(1)
+music.setBuiltInSpeakerEnabled(false)
 ```
 
 ## Check on the real robot
 
-Download it to your robot and your conductor, with your own group number. Does it still fit 16 counts on the floor? Tune spins and speeds until it looks right. Close enough is good enough.
+**Before you download:** change ``||radio:radio set group 1||`` to **your own group number**, on both the robot and the conductor. With group 1, every conductor in the room starts every robot.
+
+Download it to your robot and your conductor. Does it still fit 16 counts on the floor? Tune spins and speeds until it looks right. Close enough is good enough.
 
 ## How did you go?
 
