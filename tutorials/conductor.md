@@ -150,6 +150,22 @@ For the **performance**, clip the same two leads to a **powered** speaker's inpu
 In robotsim, or testing on your own, the built-in speaker is fine: you can skip this step.
 
 ```blocks
+input.onButtonPressed(Button.A, function () {
+    radio.sendString("start")
+    music.play(music.builtInPlayableMelody(Melodies.Entertainer), music.PlaybackMode.LoopingInBackground)
+})
+input.onButtonPressed(Button.B, function () {
+    radio.sendString("pose")
+})
+radio.onReceivedString(function (receivedString) {
+    if (receivedString == "start") {
+        dance.glide(DanceGlide.Walk, 4)
+        dance.spin(DanceSpin.Pivot, DanceDirection.Left, 2)
+        dance.pose(DancePose.JazzHands, 2)
+    } else if (receivedString == "pose") {
+        dance.pose(DancePose.Freeze, 2)
+    }
+})
 robot.kitronikMoveMotor.start()
 dance.setTempo(120)
 dance.setFullTurnTime(1300)
