@@ -137,14 +137,17 @@ Download the same program to the conductor and to every robot it should start: j
 
 Change ``||radio:radio set group||`` to your own **group number** (ask your teacher). Every micro:bit that should hear this conductor uses the same number; anyone else uses a different one, so their conductor can't start your robots.
 
-## Louder music (optional)
+## Headphones or a speaker
 
-The micro:bit's speaker is quiet. The music also comes out of **pin 0**, so you can plug something in with two crocodile clips:
+In class, use **headphones**: with a whole class of conductors, music from every micro:bit at once is too much for anyone to hear their own.
 
-- **Headphones:** pin 0 to the tip of the plug, GND to the base of the plug. Good for practising without noise for everyone else.
-- **A louder speaker:** the same two clips to a **powered** speaker's input. Good for performing.
+The music also comes out of **pin 0**, so you can plug in with two crocodile clips: pin 0 to the tip of the headphone plug, GND to the base.
 
-To make only the headphones or speaker play, add ``||music:set built-in speaker off||`` to the conductor's start code.
+Then add ``||music:set built-in speaker off||`` to the conductor's start code, so only your headphones play.
+
+For the **performance**, clip the same two leads to a **powered** speaker's input instead, so the audience can hear.
+
+In robotsim, or testing on your own, the built-in speaker is fine: you can skip this step.
 
 ```blocks
 robot.kitronikMoveMotor.start()
