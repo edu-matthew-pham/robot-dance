@@ -14,13 +14,13 @@ Goals, in any order:
 
 - [ ] The robot starts when the conductor presses **A**.
 - [ ] The dance lasts **16 counts**: one 8-count phrase for each melody.
-- [ ] Every spin turns all the way: the beat bar never says "cut short". (**Turn maths** under the stage shows how many counts a spin needs.)
+- [ ] Every spin turns all the way: no red edge on any spin in the **Score**. (Click a spin to see how many counts it needs.)
 - [ ] It uses at least **one move of your own**: moves combined into a function.
 - [ ] Extra challenge: a move **built from scratch**, with arms you chose.
 - [ ] It uses **arms or lights** at least once.
 - [ ] It ends in a **pose**.
 
-Check with the beat bar under the stage: each move's name and count shows as it runs.
+Check with the beat bar and the **Score** under the stage: each move's name and counts show as it runs.
 
 Have a go first, help's here if you need it.
 
