@@ -175,6 +175,12 @@ Then choose moves that fit what each phrase does: up or down, calm or busy, new 
 
 Repeated phrases are useful: the audience recognises them, and you only design the moves once.
 
+## Check on the real robot
+
+**Before you download:** change ``||radio:radio set group 1||`` to **your own group number**, on both the robot and the conductor. With group 1, every conductor in the room starts every robot.
+
+Download to your robot and your conductor, put your headphones on, and press **A**. Does each phrase start a new pair of moves?
+
 ## Well done
 
 You built a song from phrases and matched moves to each one. Plan your routine the same way: phrase by phrase.
